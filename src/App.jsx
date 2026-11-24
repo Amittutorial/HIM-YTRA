@@ -97,7 +97,7 @@ export default function App() {
   useEffect(() => {
     const handleUrlParams = () => {
       const params = new URLSearchParams(window.location.search);
-      
+
       const pkgId = params.get('pkg');
       if (pkgId) {
         const match = TOUR_PACKAGES.find(p => p.id === pkgId);
@@ -235,11 +235,10 @@ export default function App() {
   const currentGlobalBg = theme === 'light' ? currentRegionObj.light : currentRegionObj.dark;
 
   return (
-    <div className={`min-h-screen transition-colors duration-500 flex flex-col font-['Plus_Jakarta_Sans',sans-serif] relative ${
-      theme === 'light'
-        ? 'text-slate-900 light'
-        : 'text-slate-100 dark'
-    }`}>
+    <div className={`min-h-screen transition-colors duration-500 flex flex-col font-['Plus_Jakarta_Sans',sans-serif] relative ${theme === 'light'
+      ? 'text-slate-900 light'
+      : 'text-slate-100 dark'
+      }`}>
       {/* Global Dynamic Mountain Wallpaper synced with Featured Region & Dark/Light Mode */}
       <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
         <div
@@ -249,11 +248,10 @@ export default function App() {
         />
         {/* Subtle Atmospheric Overlay: dark mountain night in dark mode, luminous alpine daylight in light mode */}
         <div
-          className={`absolute inset-0 transition-colors duration-700 ${
-            theme === 'light'
-              ? 'bg-gradient-to-b from-white/60 via-slate-50/70 to-slate-100/80'
-              : 'bg-gradient-to-b from-[#070b14]/82 via-[#070b14]/75 to-[#070b14]/90'
-          }`}
+          className={`absolute inset-0 transition-colors duration-700 ${theme === 'light'
+            ? 'bg-gradient-to-b from-white/60 via-slate-50/70 to-slate-100/80'
+            : 'bg-gradient-to-b from-[#070b14]/82 via-[#070b14]/75 to-[#070b14]/90'
+            }`}
         />
       </div>
 
@@ -344,7 +342,7 @@ export default function App() {
           setSelectedCategory={setSelectedCategory}
           searchTerm={searchTerm}
           setSearchTerm={setSearchTerm}
-          onSearchSubmit={() => {}}
+          onSearchSubmit={() => { }}
           lang={lang}
           t={t}
         />

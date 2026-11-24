@@ -8,9 +8,7 @@ export default function MobileBottomBar({ onOpenBooking, onOpenAuth, theme = 'da
   useEffect(() => {
     const handleAuth = (e) => setCurrentUser(e.detail);
     window.addEventListener('himyatra-auth-changed', handleAuth);
-    window.addEventListener('himyatra-auth-changed', handleAuth);
     return () => {
-      window.removeEventListener('himyatra-auth-changed', handleAuth);
       window.removeEventListener('himyatra-auth-changed', handleAuth);
     };
   }, []);
@@ -20,7 +18,7 @@ export default function MobileBottomBar({ onOpenBooking, onOpenAuth, theme = 'da
   return (
     <div
       id="mobile-bottom-bar"
-      className={`fixed bottom-0 left-0 right-0 z-40 backdrop-blur-2xl border-t px-2 sm:px-4 py-2 sm:py-2.5 flex items-center justify-between gap-1.5 sm:gap-2 lg:hidden shadow-2xl transition-colors duration-300 ${
+      className={`fixed bottom-0 left-0 right-0 z-40 backdrop-blur-2xl border-t px-2 sm:px-4 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom,0px))] sm:py-2.5 flex items-center justify-between gap-1.5 sm:gap-2 lg:hidden shadow-2xl transition-colors duration-300 ${
         isLight
           ? 'bg-white/95 border-slate-200/90 shadow-[0_-8px_20px_rgba(0,0,0,0.06)]'
           : 'bg-slate-950/95 border-white/10 shadow-black/80'
@@ -41,7 +39,7 @@ export default function MobileBottomBar({ onOpenBooking, onOpenAuth, theme = 'da
 
       {/* WhatsApp button */}
       <a
-        href="https://wa.me/917619917057?text=Hi%20Valley%20Vista!%20I%20want%20to%20plan%20a%20tour."
+        href="https://wa.me/917619917057?text=Hi%20HIM%20YTRA!%20I%20want%20to%20plan%20a%20tour."
         target="_blank"
         rel="noreferrer"
         className={`flex-1 py-2 px-1 rounded-xl text-[11px] sm:text-xs font-bold flex items-center justify-center gap-1 active:scale-95 transition border ${

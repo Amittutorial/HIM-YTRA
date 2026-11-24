@@ -23,7 +23,7 @@ export default function FloatingWhatsApp({ activePackage = null }) {
           <div className="flex items-center justify-between border-b border-white/10 pb-2.5">
             <div className="flex items-center gap-2">
               <div className="w-8 h-8 rounded-full bg-emerald-500 text-slate-950 flex items-center justify-center font-black">
-                VV
+                HY
               </div>
               <div>
                 <div className="text-xs font-bold">HIM YTRA Travel Desk</div>

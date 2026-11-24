@@ -73,7 +73,12 @@ export default function ReviewsSection() {
               <img
                 src={rev.avatar}
                 alt={rev.name}
+                loading="lazy"
                 className="w-10 h-10 rounded-full object-cover border border-teal-400/50"
+                onError={(e) => {
+                  e.target.onerror = null;
+                  e.target.src = 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80';
+                }}
               />
               <div className="overflow-hidden">
                 <div className="font-bold text-white text-xs sm:text-sm flex items-center gap-1 truncate">

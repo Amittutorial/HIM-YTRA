@@ -33,7 +33,7 @@ export const REGION_BACKGROUNDS = [
     // Dark mode: Famous Spiti Milky Way galaxy & starry night over cold desert peaks (Ultra HD 4K)
     dark: 'https://images.unsplash.com/photo-1506197603052-3cc9c3a201bd?auto=format&fit=crop&w=2560&q=90',
     // Light mode: Radiant daytime turquoise Chandratal Lake & sunlit alpine peaks (Ultra HD 4K)
-    light: 'https://images.unsplash.com/photo-1581793745862-99fde7fa73d2?auto=format&fit=crop&w=2560&q=90'
+    light: 'https://images.unsplash.com/photo-1506197603052-3cc9c3a201bd?auto=format&fit=crop&w=2560&q=90'
   },
   {
     id: 'kashmir',
@@ -173,15 +173,15 @@ export default function Hero({ onOpenBooking, onExploreClick, onQuickSearch, the
   const currentBg = REGION_BACKGROUNDS.find((b) => b.id === activeRegion) || REGION_BACKGROUNDS[0];
 
   return (
-    <section id="hero" className="relative pt-28 sm:pt-32 lg:pt-36 pb-8 px-3 sm:px-6 lg:px-8 max-w-[1440px] mx-auto">
+    <section id="hero" className="relative pt-20 xs:pt-24 sm:pt-28 lg:pt-32 pb-6 sm:pb-8 px-2 xs:px-3 sm:px-6 lg:px-8 max-w-[1440px] mx-auto">
       {/* Outer ambient blur glow behind the framed hero container */}
-      <div className={`absolute inset-x-12 top-28 bottom-12 rounded-[40px] blur-3xl -z-10 pointer-events-none transition-colors duration-700 ${theme === 'light'
-        ? 'bg-gradient-to-r from-sky-400/25 via-teal-400/20 to-emerald-400/25'
-        : 'bg-gradient-to-r from-teal-500/20 via-emerald-600/15 to-cyan-500/20'
+      <div className={`absolute inset-x-4 sm:inset-x-12 top-20 sm:top-28 bottom-8 sm:bottom-12 rounded-[32px] sm:rounded-[40px] blur-3xl -z-10 pointer-events-none transition-colors duration-700 ${theme === 'light'
+        ? 'bg-gradient-to-r from-sky-400/20 via-teal-400/15 to-emerald-400/20'
+        : 'bg-gradient-to-r from-teal-500/15 via-emerald-600/10 to-cyan-500/15'
         }`} />
 
       {/* Main Framed Hero Card Container */}
-      <div className="relative min-h-[560px] sm:min-h-[640px] lg:min-h-[720px] rounded-[24px] sm:rounded-[38px] overflow-hidden border border-white/20 shadow-2xl shadow-black/80 flex flex-col justify-between p-4 sm:p-12 lg:p-16 transition-all duration-700">
+      <div className="relative min-h-[500px] xs:min-h-[540px] sm:min-h-[620px] lg:min-h-[700px] rounded-2xl xs:rounded-3xl sm:rounded-[36px] overflow-hidden border border-white/20 shadow-2xl shadow-black/80 flex flex-col justify-between p-3.5 xs:p-5 sm:p-10 lg:p-14 xl:p-16 transition-all duration-700">
 
         {/* Dynamic Background Images with Smooth Cross-Fade Transitions */}
         {REGION_BACKGROUNDS.map((bg) => {
@@ -196,18 +196,16 @@ export default function Hero({ onOpenBooking, onExploreClick, onQuickSearch, the
                 }`}
               style={{ backgroundImage: `url(${bgUrl})` }}
             >
-              {/* Overlays: dark vs light mode handling */}
+              {/* Overlays: clean cinematic gradients without muddy mix-blend artifacts */}
               {theme === 'light' ? (
                 <>
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/25 to-slate-950/40" />
-                  <div className="absolute inset-0 bg-gradient-to-r from-slate-950/60 via-transparent to-slate-950/35" />
-                  <div className="absolute inset-0 bg-teal-900/15 mix-blend-overlay" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/30 to-slate-950/45" />
+                  <div className="absolute inset-0 bg-gradient-to-r from-slate-950/75 via-slate-950/20 to-slate-950/45" />
                 </>
               ) : (
                 <>
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-slate-950/60" />
-                  <div className="absolute inset-0 bg-gradient-to-r from-slate-950/70 via-transparent to-slate-950/50" />
-                  <div className="absolute inset-0 bg-teal-950/20 mix-blend-color" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/45 to-slate-950/65" />
+                  <div className="absolute inset-0 bg-gradient-to-r from-slate-950/85 via-slate-950/35 to-slate-950/60" />
                 </>
               )}
             </div>
@@ -215,15 +213,15 @@ export default function Hero({ onOpenBooking, onExploreClick, onQuickSearch, the
         })}
 
         {/* Top Floating Badge inside Hero */}
-        <div className="relative z-10 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5 sm:gap-4 pt-1 sm:pt-2">
-          <div className="inline-flex items-center justify-center sm:justify-start gap-2 sm:gap-2.5 px-3.5 sm:px-4 py-2 rounded-full backdrop-blur-xl bg-slate-950/80 border border-teal-400/40 text-teal-300 text-xs sm:text-sm font-medium shadow-lg transition-all duration-300 w-full sm:w-auto">
+        <div className="relative z-10 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2 xs:gap-2.5 sm:gap-4 pt-1 sm:pt-2">
+          <div className="inline-flex items-center justify-center sm:justify-start gap-1.5 xs:gap-2 px-3 xs:px-3.5 sm:px-4 py-1.5 xs:py-2 rounded-full backdrop-blur-xl bg-slate-950/80 border border-teal-400/40 text-teal-300 text-xs sm:text-sm font-medium shadow-lg transition-all duration-300 w-full sm:w-auto min-w-0">
             <span className="w-2 h-2 rounded-full bg-teal-400 animate-ping shrink-0" />
             <MapPin className="w-3.5 sm:w-4 h-3.5 sm:h-4 text-teal-400 shrink-0" />
-            <span className="font-semibold truncate">{currentBg.location}</span>
+            <span className="font-semibold truncate text-[11px] xs:text-xs sm:text-sm">{currentBg.location}</span>
           </div>
 
           {/* Quick Region Switcher Buttons */}
-          <div className="flex items-center gap-1.5 sm:gap-2 backdrop-blur-2xl bg-slate-950/85 p-1 sm:p-1.5 rounded-full border border-white/20 text-xs shadow-2xl w-full sm:w-auto max-w-full overflow-x-auto scrollbar-none py-1 sm:py-1.5 px-2 sm:px-2.5">
+          <div className="flex items-center gap-1 sm:gap-1.5 backdrop-blur-2xl bg-slate-950/85 p-1 sm:p-1.5 rounded-full border border-white/20 text-xs shadow-2xl w-full sm:w-auto max-w-full overflow-x-auto scrollbar-none py-1 sm:py-1.5 px-1.5 sm:px-2.5 touch-pan-x">
             <div className="flex items-center gap-1 text-teal-300 text-[10px] sm:text-[11px] font-bold px-2 sm:px-2.5 py-1 rounded-full bg-teal-500/20 border border-teal-500/30 shrink-0">
               <Sparkles className="w-3 h-3 text-teal-400" />
               <span>Featured:</span>
@@ -244,16 +242,16 @@ export default function Hero({ onOpenBooking, onExploreClick, onQuickSearch, the
         </div>
 
         {/* Hero Middle Content: Headline on Left, Atmospheric Subtitle on Right */}
-        <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-end my-auto py-6 sm:py-12 lg:py-16">
+        <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 items-end my-auto py-5 xs:py-7 sm:py-12 lg:py-16">
 
-          {/* Left Column: Bold Typography matching reference */}
-          <div className="lg:col-span-7 space-y-3 sm:space-y-4">
-            <div className="inline-flex items-center gap-2 text-teal-300 font-semibold text-xs sm:text-sm tracking-wider uppercase bg-teal-500/10 px-3.5 py-1.5 rounded-full border border-teal-500/20 backdrop-blur-md">
+          {/* Left Column: Bold Typography */}
+          <div className="lg:col-span-7 space-y-2.5 xs:space-y-3 sm:space-y-4">
+            <div className="inline-flex items-center gap-1.5 xs:gap-2 text-teal-300 font-semibold text-[11px] xs:text-xs sm:text-sm tracking-wider uppercase bg-teal-500/10 px-3 py-1 xs:px-3.5 xs:py-1.5 rounded-full border border-teal-500/20 backdrop-blur-md">
               <Sparkles className="w-3.5 h-3.5 text-teal-400 shrink-0" />
               <span>Worldwide Travel & Holiday Experiences</span>
             </div>
 
-            <h1 className="text-[clamp(1.75rem,6.5vw,4.5rem)] font-extrabold tracking-tight text-white font-['Outfit'] leading-[1.08]">
+            <h1 className="text-2xl xs:text-3xl sm:text-4xl md:text-5xl xl:text-6xl font-black tracking-tight text-white font-['Outfit'] leading-[1.1]">
               Unforgettable <br />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-emerald-100 to-emerald-400">
                 Journeys Worldwide
@@ -262,31 +260,31 @@ export default function Hero({ onOpenBooking, onExploreClick, onQuickSearch, the
             </h1>
 
             {/* Quick trust metrics */}
-            <div className="flex flex-wrap items-center gap-2.5 sm:gap-4 pt-2 text-[11px] sm:text-xs text-slate-200">
-              <div className="flex items-center gap-1.5 bg-slate-950/60 backdrop-blur-md px-3 py-1.5 rounded-full border border-white/10">
+            <div className="flex flex-wrap items-center gap-2 xs:gap-2.5 sm:gap-4 pt-1 sm:pt-2 text-[10px] xs:text-[11px] sm:text-xs text-slate-200">
+              <div className="flex items-center gap-1.5 bg-slate-950/60 backdrop-blur-md px-2.5 xs:px-3 py-1 xs:py-1.5 rounded-full border border-white/10">
                 <Star className="w-3.5 h-3.5 text-amber-400 fill-amber-400 shrink-0" />
                 <span className="font-bold text-white">4.9 / 5</span>
                 <span className="text-slate-400">(4,800+ Verified Travelers)</span>
               </div>
-              <div className="flex items-center gap-1.5 bg-slate-950/60 backdrop-blur-md px-3 py-1.5 rounded-full border border-white/10">
+              <div className="flex items-center gap-1.5 bg-slate-950/60 backdrop-blur-md px-2.5 xs:px-3 py-1 xs:py-1.5 rounded-full border border-white/10">
                 <ShieldCheck className="w-3.5 h-3.5 text-teal-400 shrink-0" />
-                <span>100% Verified Guides & Premium Stays</span>
+                <span>100% Verified Guides & Stays</span>
               </div>
             </div>
           </div>
 
           {/* Right Column: Atmospheric Subtitle & Call-to-Actions */}
           <div className="lg:col-span-5 space-y-3 sm:space-y-4">
-            <p className="text-xs sm:text-base lg:text-lg text-slate-200/90 leading-relaxed font-light backdrop-blur-md bg-slate-950/40 p-3 sm:p-5 rounded-2xl border border-white/10 shadow-lg">
+            <p className="text-xs sm:text-sm md:text-base lg:text-lg text-slate-200/90 leading-relaxed font-light backdrop-blur-md bg-slate-950/40 p-3 xs:p-3.5 sm:p-5 rounded-xl xs:rounded-2xl border border-white/10 shadow-lg">
               {lang === 'hi'
-                ? 'दुनिया भर की खूबसूरत यात्राएं, घरेलू और अंतर्राष्ट्रीय हॉलिडे पैकेज, कस्टमाइज्ड ट्रिप और लक्जरी टूर — वैलीविस्टा के साथ।'
+                ? 'दुनिया भर की खूबसूरत यात्राएं, घरेलू और अंतर्राष्ट्रीय हॉलिडे पैकेज, कस्टमाइज्ड ट्रिप और लक्जरी टूर — हिमयात्रा के साथ।'
                 : 'Discover the world, experience different cultures, and create unforgettable journeys. Worldwide holiday packages, domestic India tours, and luxury getaways with HIM YTRA.'}
             </p>
 
-            <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
+            <div className="flex flex-wrap items-center gap-2 xs:gap-2.5 sm:gap-3">
               <button
                 onClick={() => onOpenBooking?.(null)}
-                className="bg-teal-400 hover:bg-teal-300 text-slate-950 font-bold px-5 sm:px-7 py-2.5 sm:py-3.5 rounded-full text-xs sm:text-base flex items-center gap-2 shadow-xl shadow-teal-500/25 hover:scale-[1.02] active:scale-[0.98] transition cursor-pointer"
+                className="bg-teal-400 hover:bg-teal-300 text-slate-950 font-bold px-4 xs:px-5 sm:px-7 py-2 xs:py-2.5 sm:py-3.5 rounded-full text-xs sm:text-base flex items-center gap-2 shadow-xl shadow-teal-500/25 hover:scale-[1.02] active:scale-[0.98] transition cursor-pointer"
               >
                 <span>{lang === 'hi' ? 'यात्रा प्लान करें' : 'Plan My Trip'}</span>
                 <ChevronRight className="w-4 h-4 stroke-[2.5]" />
@@ -296,7 +294,7 @@ export default function Hero({ onOpenBooking, onExploreClick, onQuickSearch, the
                 href="https://wa.me/917619917057?text=Hi%20HIM%20YTRA!%20I%20want%20to%20plan%20a%20holiday%20trip.%20Please%20guide%20me."
                 target="_blank"
                 rel="noreferrer"
-                className="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold px-5 sm:px-6 py-2.5 sm:py-3.5 rounded-full text-xs sm:text-base flex items-center gap-2 shadow-lg shadow-emerald-500/25 hover:scale-[1.02] active:scale-[0.98] transition cursor-pointer"
+                className="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold px-4 xs:px-5 sm:px-6 py-2 xs:py-2.5 sm:py-3.5 rounded-full text-xs sm:text-base flex items-center gap-2 shadow-lg shadow-emerald-500/25 hover:scale-[1.02] active:scale-[0.98] transition cursor-pointer"
               >
                 <MessageSquare className="w-4 h-4 text-slate-950 fill-slate-950/20" />
                 <span>{lang === 'hi' ? 'व्हाट्सएप करें' : 'WhatsApp Us'}</span>
@@ -304,7 +302,7 @@ export default function Hero({ onOpenBooking, onExploreClick, onQuickSearch, the
 
               <a
                 href="#packages"
-                className="backdrop-blur-md bg-white/10 hover:bg-white/20 text-white font-semibold px-4 sm:px-5 py-2.5 sm:py-3.5 rounded-full text-xs sm:text-base border border-white/20 hover:border-white/40 transition flex items-center gap-1.5"
+                className="backdrop-blur-md bg-white/10 hover:bg-white/20 text-white font-semibold px-3.5 xs:px-4 sm:px-5 py-2 xs:py-2.5 sm:py-3.5 rounded-full text-xs sm:text-base border border-white/20 hover:border-white/40 transition flex items-center gap-1.5"
               >
                 <span>{lang === 'hi' ? 'पैकेज' : 'Packages'}</span>
               </a>

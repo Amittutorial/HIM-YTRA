@@ -19,8 +19,8 @@ export default function QuickSearch({
   };
 
   return (
-    <div id="quick-search" className="max-w-6xl mx-auto px-4 -mt-6 sm:-mt-8 relative z-20">
-      <div className="backdrop-blur-2xl bg-slate-900/90 border border-teal-500/30 rounded-3xl p-4 sm:p-6 shadow-2xl shadow-black/80">
+    <div id="quick-search" className="max-w-6xl mx-auto px-2 xs:px-3 sm:px-4 -mt-5 xs:-mt-6 sm:-mt-8 relative z-20">
+      <div className="backdrop-blur-2xl bg-slate-900/90 border border-teal-500/30 rounded-2xl sm:rounded-3xl p-3 xs:p-4 sm:p-6 shadow-2xl shadow-black/80">
         <form onSubmit={handleFormSubmit} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-center">
           
           {/* State / Region Selector */}

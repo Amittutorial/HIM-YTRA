@@ -29,7 +29,7 @@ export function logoutUser() {
     if (typeof window !== 'undefined') {
       window.dispatchEvent(new CustomEvent('himyatra-auth-changed', { detail: null }));
     }
-  } catch (_) {}
+  } catch (_) { }
 }
 
 /**
@@ -88,7 +88,7 @@ export async function loginWithPassword(identifier, password) {
     if (typeof bookingCount === 'number') {
       user.total_bookings = bookingCount;
     }
-  } catch (_) {}
+  } catch (_) { }
 
   // Update last login
   await supabase
@@ -196,7 +196,7 @@ export async function confirmRegistrationOtp(email, enteredOtp, username, passwo
       isValid = true;
       await supabase.from('auth_otps').update({ verified: true }).eq('id', data[0].id);
     }
-  } catch (_) {}
+  } catch (_) { }
 
   // Local session fallback
   if (!isValid && typeof sessionStorage !== 'undefined') {
@@ -206,7 +206,7 @@ export async function confirmRegistrationOtp(email, enteredOtp, username, passwo
         isValid = true;
         sessionStorage.removeItem('himyatra_pending_otp');
       }
-    } catch (_) {}
+    } catch (_) { }
   }
 
   if (!isValid) {
@@ -314,7 +314,7 @@ export async function sendEmailOtp(email, username) {
       code: otpCode,
       expiresAt: Date.now() + 10 * 60 * 1000
     }));
-  } catch (_) {}
+  } catch (_) { }
 
   // 2. Dispatch real email directly to customer's Gmail via /api/send-email serverless route
   try {
@@ -358,7 +358,7 @@ export async function sendEmailOtp(email, username) {
       },
       body: JSON.stringify(emailPayload)
     }).catch((err) => console.warn('Email companion notice:', err));
-  } catch (_) {}
+  } catch (_) { }
 
   // 3. Trigger Supabase native auth OTP as companion channel
   try {
@@ -367,8 +367,8 @@ export async function sendEmailOtp(email, username) {
       options: {
         data: { username: cleanUsername }
       }
-    }).catch(() => {});
-  } catch (_) {}
+    }).catch(() => { });
+  } catch (_) { }
 
   return {
     success: true,
@@ -419,7 +419,7 @@ export async function verifyEmailOtp(email, enteredOtp, username) {
         isValid = true;
         sessionStorage.removeItem('himyatra_pending_otp');
       }
-    } catch (_) {}
+    } catch (_) { }
   }
 
   if (!isValid) {
@@ -495,7 +495,7 @@ export async function verifyEmailOtp(email, enteredOtp, username) {
         .update({ total_bookings: bookingCount })
         .eq('username', cleanUsername);
     }
-  } catch (_) {}
+  } catch (_) { }
 
   // 5. Store session in localStorage
   if (typeof localStorage !== 'undefined') {
@@ -539,8 +539,8 @@ export async function getUserBookings(username, email) {
   // Fallback to local storage bookings matching user
   try {
     const local = JSON.parse(localStorage.getItem('himyatra_bookings') || '[]');
-    return local.filter((b) => 
-      (cleanUsername && b.customer_username === cleanUsername) || 
+    return local.filter((b) =>
+      (cleanUsername && b.customer_username === cleanUsername) ||
       (cleanEmail && b.customer_email?.toLowerCase() === cleanEmail) ||
       (cleanEmail && b.email?.toLowerCase() === cleanEmail)
     );
@@ -662,7 +662,7 @@ export async function saveBookingToSupabase(bookingData) {
       const local = JSON.parse(localStorage.getItem('himyatra_bookings') || '[]');
       local.push({ ...payload, id: data?.[0]?.id, savedAt: new Date().toISOString() });
       localStorage.setItem('himyatra_bookings', JSON.stringify(local));
-    } catch (_) {}
+    } catch (_) { }
 
     return { success: true, data };
   } catch (err) {
@@ -671,7 +671,7 @@ export async function saveBookingToSupabase(bookingData) {
       const local = JSON.parse(localStorage.getItem('himyatra_bookings') || '[]');
       local.push({ ...bookingData, savedAt: new Date().toISOString(), localOnly: true });
       localStorage.setItem('himyatra_bookings', JSON.stringify(local));
-    } catch (_) {}
+    } catch (_) { }
     return { success: true, localOnly: true, data: bookingData };
   }
 }
@@ -737,7 +737,7 @@ export async function saveInquiryToSupabase(inquiryData) {
       const local = JSON.parse(localStorage.getItem('himyatra_inquiries') || '[]');
       local.push({ ...payload, id: data?.[0]?.id, savedAt: new Date().toISOString() });
       localStorage.setItem('himyatra_inquiries', JSON.stringify(local));
-    } catch (_) {}
+    } catch (_) { }
 
     return { success: true, data };
   } catch (err) {
@@ -746,7 +746,7 @@ export async function saveInquiryToSupabase(inquiryData) {
       const local = JSON.parse(localStorage.getItem('himyatra_inquiries') || '[]');
       local.push({ ...inquiryData, savedAt: new Date().toISOString(), localOnly: true });
       localStorage.setItem('himyatra_inquiries', JSON.stringify(local));
-    } catch (_) {}
+    } catch (_) { }
     return { success: true, localOnly: true, data: inquiryData };
   }
 }
@@ -759,10 +759,10 @@ export async function saveCustomTripToSupabase(tripData) {
     const currentUser = getCurrentUser();
     const customerUsername = tripData.customer_username || currentUser?.username || null;
 
-    const spots = Array.isArray(tripData.selectedSpots) 
-      ? tripData.selectedSpots 
-      : Array.isArray(tripData.destinations) 
-        ? tripData.destinations 
+    const spots = Array.isArray(tripData.selectedSpots)
+      ? tripData.selectedSpots
+      : Array.isArray(tripData.destinations)
+        ? tripData.destinations
         : [];
 
     const payload = {
@@ -796,7 +796,7 @@ export async function saveCustomTripToSupabase(tripData) {
       const local = JSON.parse(localStorage.getItem('himyatra_custom_trips') || '[]');
       local.push({ ...payload, id: data?.[0]?.id, savedAt: new Date().toISOString() });
       localStorage.setItem('himyatra_custom_trips', JSON.stringify(local));
-    } catch (_) {}
+    } catch (_) { }
 
     return { success: true, data };
   } catch (err) {
@@ -805,7 +805,7 @@ export async function saveCustomTripToSupabase(tripData) {
       const local = JSON.parse(localStorage.getItem('himyatra_custom_trips') || '[]');
       local.push({ ...tripData, savedAt: new Date().toISOString(), localOnly: true });
       localStorage.setItem('himyatra_custom_trips', JSON.stringify(local));
-    } catch (_) {}
+    } catch (_) { }
     return { success: true, localOnly: true, data: tripData };
   }
 }

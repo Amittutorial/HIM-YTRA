@@ -866,7 +866,7 @@ Aapke liye main best itineraries aur budget estimates instantly taiyar kar sakta
 
       {/* ── Single Floating Launch Button (Hidden when any modal is open to prevent UI collisions) ── */}
       {!isOpen && !isAnyModalOpen && (
-        <div className="fixed bottom-20 right-3.5 sm:bottom-24 sm:right-5 md:bottom-8 md:right-6 z-30 flex items-center gap-2.5">
+        <div className="fixed bottom-16 xs:bottom-18 sm:bottom-20 md:bottom-8 right-2.5 xs:right-3.5 sm:right-5 md:right-6 z-30 flex items-center gap-2.5">
           {/* Desktop Only Invitation Chip (Auto-dismisses & hidden on smaller devices) */}
           {showInviteChip && (
             <div className="hidden xl:flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-900/95 border border-teal-500/40 text-white shadow-xl backdrop-blur-md hover:border-teal-400 transition animate-in fade-in duration-300">

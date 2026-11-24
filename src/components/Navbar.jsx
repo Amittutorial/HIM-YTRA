@@ -122,19 +122,19 @@ export default function Navbar({
         </button>
       </div>
 
-      {/* Floating Pill Navigation Bar (matching reference style) */}
+      {/* Floating Pill Navigation Bar (Fully responsive for all devices from 320px mobile to 4K) */}
       <header className={`fixed z-50 transition-all duration-300 w-full left-0 ${
-        isScrolled ? 'top-3 px-4 sm:px-8' : 'top-5 sm:top-10 px-4 sm:px-10'
+        isScrolled ? 'top-2 sm:top-3 px-2 xs:px-3 sm:px-6 xl:px-8' : 'top-3 sm:top-6 lg:top-8 px-2 xs:px-3 sm:px-6 xl:px-8'
       }`}>
         <div className="max-w-7xl mx-auto">
-          <nav className={`backdrop-blur-2xl rounded-full px-4 sm:px-7 py-3 flex items-center justify-between shadow-2xl transition-all duration-300 ${
+          <nav className={`backdrop-blur-2xl rounded-full px-2.5 xs:px-3.5 sm:px-5 xl:px-7 py-2 sm:py-2.5 xl:py-3 flex items-center justify-between shadow-2xl transition-all duration-300 ${
             isLight
-              ? 'bg-white/85 border border-slate-200/90 shadow-slate-300/40 text-slate-800 hover:border-teal-400/50'
-              : 'bg-slate-950/75 border border-white/15 shadow-black/60 text-slate-100 hover:border-teal-500/30'
+              ? 'bg-white/90 border border-slate-200/90 shadow-slate-300/40 text-slate-800 hover:border-teal-400/50'
+              : 'bg-slate-950/80 border border-white/15 shadow-black/60 text-slate-100 hover:border-teal-500/30'
           }`}>
             {/* Logo with Mountain Photo */}
-            <a href="#" className="flex items-center gap-2.5 group shrink-0 mr-2 sm:mr-4 xl:mr-6">
-              <div className="w-9 sm:w-10 h-9 sm:h-10 rounded-full overflow-hidden border-2 border-emerald-400/70 shadow-lg shadow-emerald-500/25 group-hover:scale-105 group-hover:border-emerald-300 transition shrink-0 bg-slate-900 relative">
+            <a href="#" className="flex items-center gap-2 xs:gap-2.5 group shrink-0 min-w-0 mr-1 sm:mr-3 xl:mr-5">
+              <div className="w-8 h-8 sm:w-9 sm:h-9 xl:w-10 xl:h-10 rounded-full overflow-hidden border-2 border-emerald-400/70 shadow-lg shadow-emerald-500/25 group-hover:scale-105 group-hover:border-emerald-300 transition shrink-0 bg-slate-900 relative">
                 <img
                   src="/mountain-logo.jpg"
                   alt="HIM YTRA"
@@ -145,30 +145,30 @@ export default function Navbar({
                   }}
                 />
               </div>
-              <div className="flex flex-col">
-                <span className={`text-lg sm:text-xl xl:text-2xl font-black tracking-tight font-['Outfit'] flex items-center gap-1 ${
+              <div className="flex flex-col min-w-0">
+                <span className={`text-base xs:text-lg sm:text-xl xl:text-2xl font-black tracking-tight font-['Outfit'] flex items-center gap-1 ${
                   isLight ? 'text-slate-900' : 'text-white'
                 }`}>
                   HIM <span className="text-emerald-400">YTRA</span>
                 </span>
-                <span className={`text-[8.5px] sm:text-[9.5px] -mt-1 tracking-widest uppercase font-semibold ${
+                <span className={`hidden xs:block text-[7.5px] sm:text-[8.5px] xl:text-[9.5px] -mt-0.5 tracking-wider uppercase font-semibold truncate max-w-[130px] sm:max-w-[200px] xl:max-w-none ${
                   isLight ? 'text-emerald-700' : 'text-emerald-300/80'
                 }`}>Premium Himalayan Travel Experiences</span>
               </div>
             </a>
 
-            {/* Desktop Navigation Links */}
-            <div className={`hidden lg:flex items-center gap-2 xl:gap-3.5 2xl:gap-4.5 text-xs xl:text-sm font-semibold transition-colors ${
+            {/* Desktop Navigation Links (Responsive: core links on lg, all links on xl+) */}
+            <div className={`hidden lg:flex items-center gap-2 xl:gap-3 2xl:gap-4.5 text-xs xl:text-sm font-semibold transition-colors shrink min-w-0 ${
               isLight ? 'text-slate-700' : 'text-slate-200'
             }`}>
-              <a href="#about" className={`hidden xl:inline-block transition-colors py-1 ${isLight ? 'hover:text-teal-700' : 'hover:text-teal-400'}`}>About</a>
+              <a href="#about" className={`hidden xl:inline-block transition-colors py-1 whitespace-nowrap ${isLight ? 'hover:text-teal-700' : 'hover:text-teal-400'}`}>About</a>
 
               {/* Destinations Dropdown */}
-              <div className="relative" onMouseLeave={() => setDestDropdownOpen(false)}>
+              <div className="relative shrink-0" onMouseLeave={() => setDestDropdownOpen(false)}>
                 <button
                   onMouseEnter={() => setDestDropdownOpen(true)}
                   onClick={() => setDestDropdownOpen(!destDropdownOpen)}
-                  className={`flex items-center gap-1 transition-colors py-1 cursor-pointer ${isLight ? 'hover:text-teal-700' : 'hover:text-teal-400'}`}
+                  className={`flex items-center gap-1 transition-colors py-1 cursor-pointer whitespace-nowrap ${isLight ? 'hover:text-teal-700' : 'hover:text-teal-400'}`}
                 >
                   <span>Destinations</span>
                   <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${destDropdownOpen ? 'rotate-180 text-teal-400' : ''}`} />
@@ -273,28 +273,28 @@ export default function Navbar({
                 )}
               </div>
 
-              <a href="#packages" className={`transition-colors py-1 ${isLight ? 'hover:text-teal-700' : 'hover:text-teal-400'}`}>{lang === 'hi' ? 'पैकेज' : 'Packages'}</a>
-              <a href="#chardham" className={`transition-colors py-1 font-bold ${isLight ? 'text-amber-700 hover:text-amber-800' : 'text-amber-300 hover:text-amber-200'}`}>{lang === 'hi' ? 'चार धाम' : 'Char Dham'}</a>
-              <a href="#cabs" className={`transition-colors py-1 ${isLight ? 'hover:text-teal-700' : 'hover:text-teal-400'}`}>{lang === 'hi' ? 'कैब और किराया' : 'Cabs & Fares'}</a>
-              <a href="#weather-alerts" className={`hidden 2xl:inline-block transition-colors py-1 ${isLight ? 'hover:text-teal-700' : 'hover:text-teal-400'}`}>{lang === 'hi' ? 'सड़क स्थिति' : 'Road Status'}</a>
-              <a href="#custom-planner" className={`transition-colors py-1 ${isLight ? 'hover:text-teal-700' : 'hover:text-teal-400'}`}>{lang === 'hi' ? 'अपनी यात्रा' : 'Custom Trip'}</a>
+              <a href="#packages" className={`transition-colors py-1 whitespace-nowrap ${isLight ? 'hover:text-teal-700' : 'hover:text-teal-400'}`}>{lang === 'hi' ? 'पैकेज' : 'Packages'}</a>
+              <a href="#chardham" className={`transition-colors py-1 font-bold whitespace-nowrap ${isLight ? 'text-amber-700 hover:text-amber-800' : 'text-amber-300 hover:text-amber-200'}`}>{lang === 'hi' ? 'चार धाम' : 'Char Dham'}</a>
+              <a href="#cabs" className={`transition-colors py-1 whitespace-nowrap ${isLight ? 'hover:text-teal-700' : 'hover:text-teal-400'}`}>{lang === 'hi' ? 'कैब और किराया' : 'Cabs & Fares'}</a>
+              <a href="#weather-alerts" className={`hidden 2xl:inline-block transition-colors py-1 whitespace-nowrap ${isLight ? 'hover:text-teal-700' : 'hover:text-teal-400'}`}>{lang === 'hi' ? 'सड़क स्थिति' : 'Road Status'}</a>
+              <a href="#custom-planner" className={`hidden xl:inline-block transition-colors py-1 whitespace-nowrap ${isLight ? 'hover:text-teal-700' : 'hover:text-teal-400'}`}>{lang === 'hi' ? 'अपनी यात्रा' : 'Custom Trip'}</a>
               <button
                 type="button"
                 onClick={() => onOpenCompare?.()}
-                className={`transition-colors py-1 text-teal-300 font-semibold cursor-pointer hidden xl:inline-block hover:text-white`}
+                className={`transition-colors py-1 text-teal-300 font-semibold cursor-pointer hidden 2xl:inline-block hover:text-white whitespace-nowrap`}
               >
                 {lang === 'hi' ? 'तुलना (3)' : 'Compare (3)'}
               </button>
-              <a href="#contact" className={`transition-colors py-1 ${isLight ? 'hover:text-teal-700' : 'hover:text-teal-400'}`}>{lang === 'hi' ? 'संपर्क' : 'Contact'}</a>
+              <a href="#contact" className={`hidden xl:inline-block transition-colors py-1 whitespace-nowrap ${isLight ? 'hover:text-teal-700' : 'hover:text-teal-400'}`}>{lang === 'hi' ? 'संपर्क' : 'Contact'}</a>
             </div>
 
-            {/* Right Action Buttons with distinct gap from nav links */}
-            <div className={`flex items-center gap-2 sm:gap-2.5 pl-2.5 sm:pl-4 border-l shrink-0 ${isLight ? 'border-slate-300' : 'border-white/10'}`}>
+            {/* Right Action Buttons with tight, responsive spacing */}
+            <div className={`flex items-center gap-1 xs:gap-1.5 sm:gap-2 xl:gap-2.5 pl-1.5 xs:pl-2 sm:pl-3 border-l shrink-0 ${isLight ? 'border-slate-300' : 'border-white/10'}`}>
               {/* Hindi / English Language Toggle */}
               <button
                 type="button"
                 onClick={onToggleLang}
-                className={`px-2.5 py-1.5 rounded-full text-xs font-bold border transition cursor-pointer flex items-center gap-1 shrink-0 ${
+                className={`px-2 xs:px-2.5 py-1 xs:py-1.5 rounded-full text-[11px] xs:text-xs font-bold border transition cursor-pointer flex items-center gap-1 shrink-0 ${
                   isLight
                     ? 'bg-teal-50 border-teal-300 text-teal-900 hover:bg-teal-100 shadow-sm'
                     : 'bg-teal-950/80 border-teal-500/40 text-teal-300 hover:bg-teal-900/80 shadow-md'
@@ -308,7 +308,7 @@ export default function Navbar({
               <button
                 type="button"
                 onClick={onToggleTheme}
-                className={`p-2 rounded-full border transition-all duration-300 cursor-pointer flex items-center justify-center shrink-0 group ${
+                className={`p-1.5 xs:p-2 rounded-full border transition-all duration-300 cursor-pointer flex items-center justify-center shrink-0 group ${
                   isLight
                     ? 'bg-amber-50 border-amber-300 text-amber-600 hover:bg-amber-100 shadow-sm'
                     : 'bg-slate-900 border-white/20 text-sky-300 hover:bg-slate-800 hover:border-sky-400/40'
@@ -317,17 +317,17 @@ export default function Navbar({
                 aria-label="Toggle theme"
               >
                 {isLight ? (
-                  <Sun className="w-4 h-4 text-amber-500 fill-amber-400 group-hover:rotate-45 transition-transform duration-300" />
+                  <Sun className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-amber-500 fill-amber-400 group-hover:rotate-45 transition-transform duration-300" />
                 ) : (
-                  <Moon className="w-4 h-4 text-sky-300 fill-sky-400/30 group-hover:-rotate-12 transition-transform duration-300" />
+                  <Moon className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-sky-300 fill-sky-400/30 group-hover:-rotate-12 transition-transform duration-300" />
                 )}
               </button>
 
-              {/* Inquire Button */}
+              {/* Inquire Button (Shown on larger screens xl+) */}
               <button
                 type="button"
                 onClick={() => onOpenInquire?.()}
-                className={`hidden xl:inline-flex items-center gap-1.5 text-xs font-bold px-3.5 py-2 rounded-full border transition-all duration-200 cursor-pointer shrink-0 ${
+                className={`hidden xl:inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 xl:px-3.5 xl:py-2 rounded-full border transition-all duration-200 cursor-pointer shrink-0 ${
                   isLight
                     ? 'border-teal-500/50 bg-teal-50 text-teal-800 hover:bg-teal-600 hover:text-white hover:border-teal-600 shadow-sm'
                     : 'border-teal-400/40 bg-teal-950/60 text-teal-300 hover:bg-teal-500 hover:text-slate-950 hover:border-teal-400 shadow-lg shadow-teal-500/10 hover:shadow-teal-400/25'
@@ -337,7 +337,7 @@ export default function Navbar({
                 <span>Inquire</span>
               </button>
 
-              {/* Customer Account / Sign In Pill (Hidden on mobile < sm; mobile users use sticky bottom bar & drawer) */}
+              {/* Customer Account / Sign In Pill (Hidden on mobile < sm; mobile users use bottom bar) */}
               <button
                 type="button"
                 onClick={() => onOpenAuth?.()}
@@ -357,7 +357,7 @@ export default function Navbar({
                     <span className="w-4 sm:w-5 h-4 sm:h-5 rounded-full bg-teal-400 text-slate-950 text-[9px] sm:text-[10px] font-black flex items-center justify-center shrink-0">
                       {currentUser.username.slice(0, 2).toUpperCase()}
                     </span>
-                    <span className="max-w-[60px] sm:max-w-[100px] truncate">@{currentUser.username}</span>
+                    <span className="max-w-[60px] sm:max-w-[80px] xl:max-w-[100px] truncate">@{currentUser.username}</span>
                     <span className="text-[9px] sm:text-[10px] bg-teal-500/20 text-teal-300 border border-teal-400/30 px-1.5 py-0.2 rounded-full font-black">
                       {currentUser.total_bookings || 0}
                     </span>
@@ -370,10 +370,10 @@ export default function Navbar({
                 )}
               </button>
 
-              {/* Book Now Button (Shown on tablets, laptops and desktops; mobile uses sticky bottom bar) */}
+              {/* Book Now Button (Shown on sm+; fits cleanly on all viewports without clipping) */}
               <button
                 onClick={() => onOpenBooking?.(null)}
-                className={`hidden sm:inline-flex whitespace-nowrap px-4 sm:px-5 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-bold tracking-tight shrink-0 shadow-lg hover:scale-[1.03] active:scale-[0.98] transition-all cursor-pointer ${
+                className={`hidden sm:inline-flex whitespace-nowrap px-3.5 sm:px-4 xl:px-5 py-1.5 sm:py-2 xl:py-2.5 rounded-full text-xs sm:text-sm font-bold tracking-tight shrink-0 shadow-lg hover:scale-[1.03] active:scale-[0.98] transition-all cursor-pointer ${
                   isLight
                     ? 'bg-teal-600 hover:bg-teal-700 text-white shadow-teal-600/20'
                     : 'bg-white hover:bg-slate-100 text-slate-950 shadow-white/10 hover:shadow-teal-400/20'
@@ -382,15 +382,15 @@ export default function Navbar({
                 {lang === 'hi' ? 'अभी बुक करें' : 'Book Now'}
               </button>
 
-              {/* Mobile Menu Toggle Button */}
+              {/* Mobile Menu Toggle Button (Never clipped, always visible and touch-ready) */}
               <button
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                className={`lg:hidden p-2 rounded-full transition shrink-0 ${
+                className={`lg:hidden p-1.5 xs:p-2 rounded-full transition shrink-0 flex items-center justify-center ${
                   isLight ? 'text-slate-700 hover:bg-slate-100' : 'text-slate-300 hover:text-white hover:bg-white/10'
                 }`}
                 aria-label="Toggle Navigation Menu"
               >
-                {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+                {mobileMenuOpen ? <X className="w-5 h-5 xs:w-6 xs:h-6" /> : <Menu className="w-5 h-5 xs:w-6 xs:h-6" />}
               </button>
             </div>
           </nav>
