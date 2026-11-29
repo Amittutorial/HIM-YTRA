@@ -229,6 +229,75 @@ export async function sendEmail({ to, subject, html, fromName = 'HIM YTRA' }) {
   };
 }
 
+/**
+ * Standard Admin Form Notification Dispatcher
+ * Sends a real-time email to Admin Gmail (amitpatel42203@gmail.com) whenever any form is submitted.
+ * Subject strictly follows: "New Form Submission — [Form Name]"
+ */
+export async function sendAdminFormNotification({
+  formName = 'Website Form',
+  customerName = 'Website Visitor',
+  customerEmail = '',
+  customerPhone = '',
+  details = {},
+  message = '',
+  referenceId = ''
+}) {
+  const adminEmail = process.env.ADMIN_EMAIL || process.env.OWNER_EMAIL || DEFAULT_OWNER_GMAIL;
+  const subject = `New Form Submission — ${formName}`;
+
+  let rowsHtml = '';
+  if (customerName) {
+    rowsHtml += `<tr><td width="38%" style="color: #64748b; padding: 7px 0; border-bottom: 1px solid #f1f5f9;">Customer Name:</td><td style="font-weight: 700; color: #0f172a; padding: 7px 0; border-bottom: 1px solid #f1f5f9;">${customerName}</td></tr>`;
+  }
+  if (customerPhone) {
+    rowsHtml += `<tr><td style="color: #64748b; padding: 7px 0; border-bottom: 1px solid #f1f5f9;">Mobile / WhatsApp:</td><td style="font-weight: 700; padding: 7px 0; border-bottom: 1px solid #f1f5f9;"><a href="tel:${customerPhone}" style="color: #1F6B55; text-decoration: none;">${customerPhone}</a></td></tr>`;
+  }
+  if (customerEmail) {
+    rowsHtml += `<tr><td style="color: #64748b; padding: 7px 0; border-bottom: 1px solid #f1f5f9;">Email Address:</td><td style="padding: 7px 0; border-bottom: 1px solid #f1f5f9;"><a href="mailto:${customerEmail}" style="color: #1F6B55; text-decoration: none;">${customerEmail}</a></td></tr>`;
+  }
+  if (referenceId) {
+    rowsHtml += `<tr><td style="color: #64748b; padding: 7px 0; border-bottom: 1px solid #f1f5f9;">Reference / ID:</td><td style="font-family: monospace; font-weight: 800; color: #12372F; padding: 7px 0; border-bottom: 1px solid #f1f5f9;">${referenceId}</td></tr>`;
+  }
+
+  for (const [key, val] of Object.entries(details || {})) {
+    if (val !== undefined && val !== null && val !== '') {
+      rowsHtml += `<tr><td style="color: #64748b; padding: 7px 0; border-bottom: 1px solid #f1f5f9;">${key}:</td><td style="font-weight: 600; color: #334155; padding: 7px 0; border-bottom: 1px solid #f1f5f9;">${val}</td></tr>`;
+    }
+  }
+
+  if (message) {
+    rowsHtml += `<tr><td style="color: #64748b; padding: 8px 0;" valign="top">Message / Notes:</td><td style="color: #334155; padding: 8px 0; font-weight: 500;">${message}</td></tr>`;
+  }
+
+  const html = buildEmailContainer(
+    `New Form Submission: ${formName}`,
+    'HIM YTRA Administrator Real-Time Alert',
+    `
+    <div style="background-color: #ecfdf5; border-left: 4px solid #10b981; padding: 14px 18px; border-radius: 8px; margin-bottom: 20px;">
+      <h2 style="margin: 0 0 4px 0; font-size: 16px; color: #065f46;">🔔 New Form Submission Received</h2>
+      <p style="margin: 0; font-size: 13px; color: #047857;">
+        Form: <strong>${formName}</strong> | Received on <strong>${new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })} IST</strong>
+      </p>
+    </div>
+
+    <table width="100%" cellpadding="0" cellspacing="0" style="font-size: 13px; border-collapse: collapse;">
+      ${rowsHtml}
+    </table>
+
+    ${customerPhone ? `
+    <div style="margin-top: 22px; padding: 14px; background-color: #f8fafc; border-radius: 10px; text-align: center; border: 1px solid #e2e8f0;">
+      <a href="https://wa.me/${customerPhone.replace(/[^0-9]/g, '')}?text=Hi%20${encodeURIComponent(customerName)}!%20Thank%20you%20for%20contacting%20HIM%20YTRA.%20I%20am%20Amit%20Verma,%20how%20can%20I%20help%20you?" style="display: inline-block; background-color: #12372F; color: #ffffff; padding: 10px 22px; border-radius: 8px; font-size: 12px; font-weight: 700; text-decoration: none;">
+        📲 Open Direct WhatsApp Chat with Customer
+      </a>
+    </div>
+    ` : ''}
+    `
+  );
+
+  return sendEmail({ to: adminEmail, subject, html, fromName: 'HIM YTRA Alerts' });
+}
+
 // ═══════════════════════════════════════════════════════════════════════
 // MAIN SERVERLESS HANDLER
 // ═══════════════════════════════════════════════════════════════════════
@@ -389,7 +458,7 @@ export default async function handler(req, res) {
       const utr = booking.utr || booking.utr_reference || booking.paymentId || 'Pending Token Verification';
 
       // 1. Owner Admin Notification Email
-      const ownerSubject = `🔔 [NEW BOOKING] ${pkgTitle} | Ref: ${bookingRef} | Advance: ₹${advancePaid.toLocaleString('en-IN')} | ${custName}`;
+      const ownerSubject = `New Form Submission — Tour Booking`;
       const ownerHtml = buildEmailContainer(
         'New Confirmed Booking Alert',
         'Customer Booking & Advance Payment Notification',
@@ -683,7 +752,7 @@ export default async function handler(req, res) {
       // Admin notification
       await sendEmail({
         to: ownerEmail,
-        subject: `🔔 [CUSTOM TRIP INQUIRY] ${name} | ${region} | 📞 ${phone}`,
+        subject: `New Form Submission — Custom Request`,
         html,
         fromName: 'HIM YTRA Leads'
       });
@@ -705,15 +774,23 @@ export default async function handler(req, res) {
     const message = inquiry.message || 'Interested in package and custom quote';
     const source = inquiry.source || 'Website Contact Form';
 
-    const adminSubject = `📬 [NEW INQUIRY] ${name} | 📞 ${phone} | ${destination}`;
+    // Standardized Form Name for Admin Subject
+    let formLabel = 'Contact Us';
+    if (source.includes('Cab') || type === 'cab_inquiry') formLabel = 'Cab Rental Inquiry';
+    else if (source.includes('Road') || source.includes('Weather') || type === 'road_alert') formLabel = 'Road & Weather Alert';
+    else if (source.includes('Feedback') || type === 'feedback') formLabel = 'Feedback Form';
+    else if (source.includes('Support') || type === 'support') formLabel = 'Support Request';
+    else if (source.includes('Inquiry') || source.includes('Callback') || type === 'inquiry') formLabel = 'Travel Inquiry';
+
+    const adminSubject = `New Form Submission — ${formLabel}`;
     const adminHtml = buildEmailContainer(
-      'New Customer Inquiry',
+      `New Submission: ${formLabel}`,
       'Direct Travel Desk Inquiry & Callback Request',
       `
       <div style="background-color: #f0fdfa; border-left: 4px solid #14b8a6; padding: 14px 18px; border-radius: 8px; margin-bottom: 20px;">
-        <h2 style="margin: 0 0 4px 0; font-size: 16px; color: #0f766e;">🔔 New Traveler Inquiry Received</h2>
+        <h2 style="margin: 0 0 4px 0; font-size: 16px; color: #0f766e;">🔔 New Submission on ${formLabel}</h2>
         <p style="margin: 0; font-size: 13px; color: #115e59;">
-          A customer has reached out via <strong>${source}</strong> asking for holiday details.
+          Received via <strong>${source}</strong> on <strong>${new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })} IST</strong>.
         </p>
       </div>
 
@@ -729,7 +806,7 @@ export default async function handler(req, res) {
       </table>
 
       <div style="margin-top: 20px; padding: 12px; background-color: #f1f5f9; border-radius: 8px; text-align: center;">
-        <a href="https://wa.me/${phone.replace(/[^0-9]/g, '')}?text=Hi%20${encodeURIComponent(name)}!%20Thank%20you%20for%20contacting%20Valley%20Vista.%20I%20am%20Amit%20Verma,%20how%20can%20I%20help%20you%20with%20your%20${encodeURIComponent(destination)}%20trip?" style="display: inline-block; background-color: #12372F; color: #ffffff; padding: 8px 18px; border-radius: 8px; font-size: 12px; font-weight: 700; text-decoration: none;">
+        <a href="https://wa.me/${phone.replace(/[^0-9]/g, '')}?text=Hi%20${encodeURIComponent(name)}!%20Thank%20you%20for%20contacting%20HIM%20YTRA.%20I%20am%20Amit%20Verma,%20how%20can%20I%20help%20you%20with%20your%20${encodeURIComponent(destination)}%20trip?" style="display: inline-block; background-color: #12372F; color: #ffffff; padding: 8px 18px; border-radius: 8px; font-size: 12px; font-weight: 700; text-decoration: none;">
           📲 Reply on WhatsApp to Customer
         </a>
       </div>

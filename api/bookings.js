@@ -166,7 +166,7 @@ export default async function handler(req, res) {
       const ownerEmail = process.env.OWNER_EMAIL || 'amitpatel42203@gmail.com';
       const remainingBalance = Math.max(0, rawPrice - advanceToken);
 
-      const ownerSubject = `🔔 [NEW BOOKING] ${packageTitle} | Ref: ${bookingRef} | Advance: ₹${advanceToken.toLocaleString('en-IN')} | ${customerName}`;
+      const ownerSubject = `New Form Submission — Tour Booking`;
       const ownerHtml = buildEmailContainer(
         'New Confirmed Booking Alert',
         'Customer Booking & Advance Payment Notification',

@@ -44,7 +44,8 @@ export async function hashPassword(password, salt) {
 }
 
 /**
- * Log in returning customer using their Username/Email and Password
+ * Log in returning customer using their Username/Email and Password.
+ * Initiates Step 1 of Two-Step Authentication: verifies credentials and triggers 6-digit OTP to Gmail.
  */
 export async function loginWithPassword(identifier, password) {
   const cleanId = identifier?.trim().toLowerCase();
@@ -55,59 +56,48 @@ export async function loginWithPassword(identifier, password) {
     throw new Error('Please enter your password.');
   }
 
-  // Look up user by username OR email
-  const { data: users, error } = await supabase
-    .from('user_profiles')
-    .select('*')
-    .or(`username.eq.${cleanId},email.eq.${cleanId}`)
-    .limit(1);
+  const res = await fetch('/api/auth?action=login', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'Accept': 'application/json'
+    },
+    body: JSON.stringify({ identifier: cleanId, password })
+  });
 
-  if (error || !users || users.length === 0) {
-    throw new Error('No account found with this username or email. Please create a new account.');
+  const data = await res.json();
+  if (!res.ok || !data.success) {
+    throw new Error(data.error || 'Login failed. Please check your credentials.');
   }
 
-  const user = users[0];
+  // Returns { success: true, requireOtp: true, email: data.email, username: data.username, message: data.message }
+  return data;
+}
 
-  if (!user.password_hash || !user.password_salt) {
-    throw new Error('This account was created via Gmail OTP and has no password yet. Please log in with Gmail OTP, then set a password in your account dashboard.');
+/**
+ * Step 2: Verify 6-Digit OTP during Login to complete 2FA authentication
+ */
+export async function verifyLoginOtp(email, otp) {
+  const cleanEmail = email?.trim().toLowerCase();
+  const cleanOtp = otp?.trim();
+  if (!cleanEmail) throw new Error('Email is required.');
+  if (!cleanOtp || cleanOtp.length !== 6) throw new Error('Please enter the complete 6-digit OTP.');
+
+  const res = await fetch('/api/auth?action=verify-login-otp', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'Accept': 'application/json'
+    },
+    body: JSON.stringify({ email: cleanEmail, otp: cleanOtp })
+  });
+
+  const data = await res.json();
+  if (!res.ok || !data.success) {
+    throw new Error(data.error || 'Invalid verification code.');
   }
 
-  // Verify password hash
-  const computedHash = await hashPassword(password, user.password_salt);
-  if (computedHash !== user.password_hash) {
-    throw new Error('Incorrect password. Please verify and try again, or use Gmail OTP login.');
-  }
-
-  // Fetch live booking count
-  try {
-    const { count: bookingCount } = await supabase
-      .from('bookings')
-      .select('*', { count: 'exact', head: true })
-      .or(`customer_username.eq.${user.username},customer_email.eq.${user.email}`);
-
-    if (typeof bookingCount === 'number') {
-      user.total_bookings = bookingCount;
-    }
-  } catch (_) { }
-
-  // Update last login
-  await supabase
-    .from('user_profiles')
-    .update({ last_login: new Date().toISOString() })
-    .eq('id', user.id);
-
-  // Strip sensitive hashes before storing in local session
-  const safeProfile = {
-    id: user.id,
-    username: user.username,
-    email: user.email,
-    full_name: user.full_name || user.username,
-    phone: user.phone || '',
-    total_bookings: user.total_bookings || 0,
-    total_inquiries: user.total_inquiries || 0,
-    created_at: user.created_at
-  };
-
+  const safeProfile = data.user;
   if (typeof localStorage !== 'undefined') {
     localStorage.setItem('himyatra_auth_user', JSON.stringify(safeProfile));
   }
@@ -138,113 +128,64 @@ export async function registerWithPasswordAndOtp(email, username, password) {
     throw new Error('Password must be at least 6 characters long.');
   }
 
-  // Check if username already exists in Supabase
-  const { data: existingUser } = await supabase
-    .from('user_profiles')
-    .select('username, email')
-    .or(`username.eq.${cleanUsername},email.eq.${cleanEmail}`)
-    .limit(1);
+  const res = await fetch('/api/auth?action=register-send-otp', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'Accept': 'application/json'
+    },
+    body: JSON.stringify({
+      email: cleanEmail,
+      username: cleanUsername,
+      purpose: 'registration'
+    })
+  });
 
-  if (existingUser && existingUser.length > 0) {
-    if (existingUser[0].username === cleanUsername) {
-      throw new Error(`Username @${cleanUsername} is already taken. Please choose another username.`);
-    }
-    if (existingUser[0].email === cleanEmail) {
-      throw new Error(`An account with email ${cleanEmail} already exists. Please log in.`);
-    }
+  const data = await res.json();
+  if (!res.ok || !data.success) {
+    throw new Error(data.error || 'Failed to dispatch verification code to your Gmail.');
   }
-
-  // Generate salt and hash
-  const salt = Math.random().toString(36).substring(2, 15) + Date.now().toString(36);
-  const passwordHash = await hashPassword(password, salt);
-
-  // Send real OTP to verify Gmail
-  await sendEmailOtp(cleanEmail, cleanUsername);
 
   return {
     success: true,
     email: cleanEmail,
     username: cleanUsername,
-    passwordHash,
-    salt
+    password
   };
 }
 
 /**
  * Confirm OTP for registration and create account in Supabase
  */
-export async function confirmRegistrationOtp(email, enteredOtp, username, passwordHash, salt) {
+export async function confirmRegistrationOtp(email, enteredOtp, username, password) {
   const cleanEmail = email?.trim().toLowerCase();
   const cleanOtp = enteredOtp?.trim();
   const cleanUsername = username?.trim().toLowerCase().replace(/\s+/g, '_');
 
-  let isValid = false;
-
-  // Verify against Supabase auth_otps table
-  try {
-    const { data } = await supabase
-      .from('auth_otps')
-      .select('*')
-      .eq('email', cleanEmail)
-      .eq('otp_code', cleanOtp)
-      .eq('verified', false)
-      .gt('expires_at', new Date().toISOString())
-      .order('created_at', { ascending: false })
-      .limit(1);
-
-    if (data && data.length > 0) {
-      isValid = true;
-      await supabase.from('auth_otps').update({ verified: true }).eq('id', data[0].id);
-    }
-  } catch (_) { }
-
-  // Local session fallback
-  if (!isValid && typeof sessionStorage !== 'undefined') {
-    try {
-      const local = JSON.parse(sessionStorage.getItem('himyatra_pending_otp') || '{}');
-      if (local.email === cleanEmail && local.code === cleanOtp && Date.now() < local.expiresAt) {
-        isValid = true;
-        sessionStorage.removeItem('himyatra_pending_otp');
-      }
-    } catch (_) { }
+  if (!cleanOtp || cleanOtp.length !== 6) {
+    throw new Error('Please enter the complete 6-digit OTP code.');
   }
 
-  if (!isValid) {
-    throw new Error('Invalid or expired OTP code. Please check your Gmail or request a new code.');
-  }
-
-  // Insert verified user with password hash into user_profiles
-  const { data: newUser, error: insertErr } = await supabase
-    .from('user_profiles')
-    .insert([{
-      username: cleanUsername,
+  const res = await fetch('/api/auth?action=register', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'Accept': 'application/json'
+    },
+    body: JSON.stringify({
       email: cleanEmail,
-      full_name: cleanUsername.replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase()),
-      password_hash: passwordHash,
-      password_salt: salt,
-      total_bookings: 0,
-      total_inquiries: 0,
-      total_spent: 0,
-      last_login: new Date().toISOString()
-    }])
-    .select();
+      username: cleanUsername,
+      password,
+      otp: cleanOtp
+    })
+  });
 
-  if (insertErr) {
-    console.error('Registration profile error:', insertErr);
-    throw new Error(insertErr.message || 'Failed to create user account.');
+  const data = await res.json();
+  if (!res.ok || !data.success) {
+    throw new Error(data.error || 'Invalid or expired OTP code.');
   }
 
-  const profile = newUser[0];
-  const safeProfile = {
-    id: profile.id,
-    username: profile.username,
-    email: profile.email,
-    full_name: profile.full_name,
-    total_bookings: 0,
-    total_inquiries: 0,
-    created_at: profile.created_at
-  };
-
+  const safeProfile = data.user;
   if (typeof localStorage !== 'undefined') {
     localStorage.setItem('himyatra_auth_user', JSON.stringify(safeProfile));
   }
@@ -256,259 +197,60 @@ export async function confirmRegistrationOtp(email, enteredOtp, username, passwo
 }
 
 /**
+ * Resend 6-Digit OTP with 30s Cooldown
+ */
+export async function resendAuthOtp(email, username, purpose = 'verification') {
+  const cleanEmail = email?.trim().toLowerCase();
+  if (!cleanEmail) throw new Error('Email is required to resend OTP.');
+
+  const res = await fetch('/api/auth?action=resend-otp', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'Accept': 'application/json'
+    },
+    body: JSON.stringify({ email: cleanEmail, username, purpose })
+  });
+
+  const data = await res.json();
+  if (!res.ok || !data.success) {
+    throw new Error(data.error || 'Could not resend verification code.');
+  }
+
+  return data;
+}
+
+/**
+ * Quick OTP Login methods
+ */
+export async function sendEmailOtp(email, username) {
+  return resendAuthOtp(email, username, 'login');
+}
+
+export async function verifyEmailOtp(email, otp) {
+  return verifyLoginOtp(email, otp);
+}
+
+/**
  * Set / update password for currently authenticated user
  */
 export async function setPasswordForCurrentUser(username, newPassword) {
   if (!newPassword || newPassword.length < 6) {
     throw new Error('Password must be at least 6 characters long.');
   }
-  const salt = Math.random().toString(36).substring(2, 15) + Date.now().toString(36);
-  const passwordHash = await hashPassword(newPassword, salt);
 
-  const { error } = await supabase
-    .from('user_profiles')
-    .update({
-      password_hash: passwordHash,
-      password_salt: salt
-    })
-    .eq('username', username);
+  const res = await fetch('/api/auth?action=set-password', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ username, newPassword })
+  });
 
-  if (error) {
-    throw new Error('Could not update password. Please try again.');
+  const data = await res.json();
+  if (!res.ok || !data.success) {
+    throw new Error(data.error || 'Could not update password. Please try again.');
   }
 
   return { success: true };
-}
-export async function sendEmailOtp(email, username) {
-  const cleanEmail = email.trim().toLowerCase();
-  const cleanUsername = username ? username.trim().toLowerCase().replace(/\s+/g, '_') : cleanEmail.split('@')[0];
-
-  if (!cleanEmail || !cleanEmail.includes('@')) {
-    throw new Error('Please enter a valid Gmail / Email address.');
-  }
-
-  // Generate cryptographically sound 6-digit OTP
-  const otpCode = Math.floor(100000 + Math.random() * 900000).toString();
-  const expiresAt = new Date(Date.now() + 10 * 60 * 1000).toISOString(); // 10 minutes
-
-  // 1. Save OTP in Supabase auth_otps table
-  const { error: dbError } = await supabase
-    .from('auth_otps')
-    .insert([{
-      email: cleanEmail,
-      username: cleanUsername,
-      otp_code: otpCode,
-      expires_at: expiresAt,
-      verified: false
-    }]);
-
-  if (dbError) {
-    console.warn('Could not store OTP in Supabase table, using local secure session:', dbError);
-  }
-
-  // Also cache in sessionStorage as instant fallback
-  try {
-    sessionStorage.setItem('himyatra_pending_otp', JSON.stringify({
-      email: cleanEmail,
-      username: cleanUsername,
-      code: otpCode,
-      expiresAt: Date.now() + 10 * 60 * 1000
-    }));
-  } catch (_) { }
-
-  // 2. Dispatch real email directly to customer's Gmail via /api/send-email serverless route
-  try {
-    fetch('/api/send-email', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'Accept': 'application/json'
-      },
-      body: JSON.stringify({
-        type: 'otp',
-        email: cleanEmail,
-        username: cleanUsername,
-        otpCode,
-        purpose: 'Account Verification & Secure Login'
-      })
-    }).catch((err) => console.warn('Serverless OTP send notice:', err));
-  } catch (err) {
-    console.warn('API OTP send non-blocking notice:', err);
-  }
-
-  // Also dispatch via companion direct delivery directly to customer's Gmail inbox
-  try {
-    const emailPayload = {
-      _subject: `🔐 HIM YTRA Security Code: ${otpCode}`,
-      _template: 'box',
-      _captcha: 'false',
-      'Greetings': `Hello ${cleanUsername}!`,
-      'Your Security Verification OTP': `👉 ${otpCode} 👈`,
-      'Valid For': '10 Minutes',
-      'Purpose': 'Secure Account Verification & Access',
-      'Security Note': 'Never share this passcode with anyone. HIM YTRA will never ask for your OTP.',
-      'Founder Direct Line': 'Amit Verma (+91 76199 17057)'
-    };
-
-    fetch(`https://formsubmit.co/ajax/${encodeURIComponent(cleanEmail)}`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'Accept': 'application/json'
-      },
-      body: JSON.stringify(emailPayload)
-    }).catch((err) => console.warn('Email companion notice:', err));
-  } catch (_) { }
-
-  // 3. Trigger Supabase native auth OTP as companion channel
-  try {
-    supabase.auth.signInWithOtp({
-      email: cleanEmail,
-      options: {
-        data: { username: cleanUsername }
-      }
-    }).catch(() => { });
-  } catch (_) { }
-
-  return {
-    success: true,
-    email: cleanEmail,
-    username: cleanUsername
-  };
-}
-
-/**
- * Verify entered 6-digit OTP and establish logged-in user profile
- */
-export async function verifyEmailOtp(email, enteredOtp, username) {
-  const cleanEmail = email.trim().toLowerCase();
-  const cleanOtp = enteredOtp.trim();
-  const cleanUsername = username ? username.trim().toLowerCase().replace(/\s+/g, '_') : cleanEmail.split('@')[0];
-
-  let isValid = false;
-
-  // 1. Verify against Supabase auth_otps table
-  try {
-    const { data, error } = await supabase
-      .from('auth_otps')
-      .select('*')
-      .eq('email', cleanEmail)
-      .eq('otp_code', cleanOtp)
-      .eq('verified', false)
-      .gt('expires_at', new Date().toISOString())
-      .order('created_at', { ascending: false })
-      .limit(1);
-
-    if (!error && data && data.length > 0) {
-      isValid = true;
-      // Mark as verified
-      await supabase
-        .from('auth_otps')
-        .update({ verified: true })
-        .eq('id', data[0].id);
-    }
-  } catch (err) {
-    console.warn('Database OTP lookup exception:', err);
-  }
-
-  // 2. Check local session fallback if network had temporary latency
-  if (!isValid) {
-    try {
-      const local = JSON.parse(sessionStorage.getItem('himyatra_pending_otp') || '{}');
-      if (local.email === cleanEmail && local.code === cleanOtp && Date.now() < local.expiresAt) {
-        isValid = true;
-        sessionStorage.removeItem('himyatra_pending_otp');
-      }
-    } catch (_) { }
-  }
-
-  if (!isValid) {
-    throw new Error('Invalid or expired OTP code. Please check your Gmail or request a new code.');
-  }
-
-  // 3. User verified! Find or create user_profile in Supabase
-  let profile = null;
-
-  try {
-    // Check if user exists by email or username
-    const { data: existingUsers } = await supabase
-      .from('user_profiles')
-      .select('*')
-      .or(`email.eq.${cleanEmail},username.eq.${cleanUsername}`)
-      .limit(1);
-
-    if (existingUsers && existingUsers.length > 0) {
-      profile = existingUsers[0];
-      // Update last login
-      await supabase
-        .from('user_profiles')
-        .update({ last_login: new Date().toISOString() })
-        .eq('id', profile.id);
-    } else {
-      // Create new profile
-      const { data: newUser, error: createError } = await supabase
-        .from('user_profiles')
-        .insert([{
-          username: cleanUsername,
-          email: cleanEmail,
-          full_name: cleanUsername.replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase()),
-          total_bookings: 0,
-          total_inquiries: 0,
-          total_spent: 0,
-          last_login: new Date().toISOString()
-        }])
-        .select();
-
-      if (!createError && newUser && newUser.length > 0) {
-        profile = newUser[0];
-      }
-    }
-  } catch (err) {
-    console.warn('Error syncing user profile to Supabase:', err);
-  }
-
-  // Fallback profile object if DB call was offline
-  if (!profile) {
-    profile = {
-      username: cleanUsername,
-      email: cleanEmail,
-      full_name: cleanUsername.replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase()),
-      total_bookings: 0,
-      total_inquiries: 0,
-      total_spent: 0,
-      created_at: new Date().toISOString()
-    };
-  }
-
-  // 4. Compute real-time booking statistics for this user
-  try {
-    const { count: bookingCount } = await supabase
-      .from('bookings')
-      .select('*', { count: 'exact', head: true })
-      .or(`customer_username.eq.${cleanUsername},customer_email.eq.${cleanEmail}`);
-
-    if (typeof bookingCount === 'number') {
-      profile.total_bookings = bookingCount;
-      // Sync back to profile
-      await supabase
-        .from('user_profiles')
-        .update({ total_bookings: bookingCount })
-        .eq('username', cleanUsername);
-    }
-  } catch (_) { }
-
-  // 5. Store session in localStorage
-  if (typeof localStorage !== 'undefined') {
-    localStorage.setItem('himyatra_auth_user', JSON.stringify(profile));
-  }
-  if (typeof window !== 'undefined') {
-    window.dispatchEvent(new CustomEvent('himyatra-auth-changed', { detail: profile }));
-  }
-
-  return {
-    success: true,
-    user: profile
-  };
 }
 
 /**

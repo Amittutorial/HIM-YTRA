@@ -84,9 +84,15 @@ export default async function handler(req, res) {
     }
 
     // 4. Send notification emails (Admin Alert + Customer Acknowledgment)
-    const ownerEmail = process.env.OWNER_EMAIL || 'amitpatel42203@gmail.com';
+    const ownerEmail = process.env.ADMIN_EMAIL || process.env.OWNER_EMAIL || 'amitpatel42203@gmail.com';
 
-    const adminSubject = `📬 [NEW INQUIRY] ${name} | 📞 ${phone} | ${destination}`;
+    let formTitle = 'Travel Inquiry';
+    if (source.includes('Contact')) formTitle = 'Contact Us';
+    else if (source.includes('Cab')) formTitle = 'Cab Rental Inquiry';
+    else if (source.includes('Road') || source.includes('Weather')) formTitle = 'Road & Weather Alert';
+    else if (source.includes('Custom')) formTitle = 'Custom Request';
+
+    const adminSubject = `New Form Submission — ${formTitle}`;
     const adminHtml = buildEmailContainer(
       'New Customer Travel Inquiry',
       'Direct Travel Desk Callback Request',

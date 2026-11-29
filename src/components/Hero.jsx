@@ -242,7 +242,7 @@ export default function Hero({ onOpenBooking, onExploreClick, onQuickSearch, the
         </div>
 
         {/* Hero Middle Content: Headline on Left, Atmospheric Subtitle on Right */}
-        <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 items-end my-auto py-5 xs:py-7 sm:py-12 lg:py-16">
+        <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 lg:gap-8 xl:gap-10 items-end my-auto py-5 xs:py-7 sm:py-10 lg:py-14">
 
           {/* Left Column: Bold Typography */}
           <div className="lg:col-span-7 space-y-2.5 xs:space-y-3 sm:space-y-4">
@@ -251,7 +251,7 @@ export default function Hero({ onOpenBooking, onExploreClick, onQuickSearch, the
               <span>Worldwide Travel & Holiday Experiences</span>
             </div>
 
-            <h1 className="text-2xl xs:text-3xl sm:text-4xl md:text-5xl xl:text-6xl font-black tracking-tight text-white font-['Outfit'] leading-[1.1]">
+            <h1 className="text-2xl xs:text-3xl sm:text-4xl lg:text-[2.6rem] xl:text-5xl 2xl:text-6xl font-black tracking-tight text-white font-['Outfit'] leading-[1.12]">
               Unforgettable <br />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-emerald-100 to-emerald-400">
                 Journeys Worldwide
@@ -281,10 +281,10 @@ export default function Hero({ onOpenBooking, onExploreClick, onQuickSearch, the
                 : 'Discover the world, experience different cultures, and create unforgettable journeys. Worldwide holiday packages, domestic India tours, and luxury getaways with HIM YTRA.'}
             </p>
 
-            <div className="flex flex-wrap items-center gap-2 xs:gap-2.5 sm:gap-3">
+            <div className="grid grid-cols-2 xs:flex xs:flex-wrap items-center gap-2 xs:gap-2.5 sm:gap-3">
               <button
                 onClick={() => onOpenBooking?.(null)}
-                className="bg-teal-400 hover:bg-teal-300 text-slate-950 font-bold px-4 xs:px-5 sm:px-7 py-2 xs:py-2.5 sm:py-3.5 rounded-full text-xs sm:text-base flex items-center gap-2 shadow-xl shadow-teal-500/25 hover:scale-[1.02] active:scale-[0.98] transition cursor-pointer"
+                className="col-span-2 xs:col-span-1 bg-teal-400 hover:bg-teal-300 text-slate-950 font-extrabold px-4 xs:px-5 sm:px-7 py-2.5 sm:py-3.5 rounded-full text-xs sm:text-base flex items-center justify-center gap-2 shadow-xl shadow-teal-500/25 hover:scale-[1.02] active:scale-[0.98] transition cursor-pointer"
               >
                 <span>{lang === 'hi' ? 'यात्रा प्लान करें' : 'Plan My Trip'}</span>
                 <ChevronRight className="w-4 h-4 stroke-[2.5]" />
@@ -294,15 +294,15 @@ export default function Hero({ onOpenBooking, onExploreClick, onQuickSearch, the
                 href="https://wa.me/917619917057?text=Hi%20HIM%20YTRA!%20I%20want%20to%20plan%20a%20holiday%20trip.%20Please%20guide%20me."
                 target="_blank"
                 rel="noreferrer"
-                className="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold px-4 xs:px-5 sm:px-6 py-2 xs:py-2.5 sm:py-3.5 rounded-full text-xs sm:text-base flex items-center gap-2 shadow-lg shadow-emerald-500/25 hover:scale-[1.02] active:scale-[0.98] transition cursor-pointer"
+                className="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold px-3.5 xs:px-5 sm:px-6 py-2.5 sm:py-3.5 rounded-full text-xs sm:text-base flex items-center justify-center gap-1.5 shadow-lg shadow-emerald-500/25 hover:scale-[1.02] active:scale-[0.98] transition cursor-pointer text-center"
               >
-                <MessageSquare className="w-4 h-4 text-slate-950 fill-slate-950/20" />
+                <MessageSquare className="w-4 h-4 text-slate-950 fill-slate-950/20 shrink-0" />
                 <span>{lang === 'hi' ? 'व्हाट्सएप करें' : 'WhatsApp Us'}</span>
               </a>
 
               <a
                 href="#packages"
-                className="backdrop-blur-md bg-white/10 hover:bg-white/20 text-white font-semibold px-3.5 xs:px-4 sm:px-5 py-2 xs:py-2.5 sm:py-3.5 rounded-full text-xs sm:text-base border border-white/20 hover:border-white/40 transition flex items-center gap-1.5"
+                className="backdrop-blur-md bg-white/10 hover:bg-white/20 text-white font-semibold px-3.5 xs:px-4 sm:px-5 py-2.5 sm:py-3.5 rounded-full text-xs sm:text-base border border-white/20 hover:border-white/40 transition flex items-center justify-center gap-1.5 text-center"
               >
                 <span>{lang === 'hi' ? 'पैकेज' : 'Packages'}</span>
               </a>

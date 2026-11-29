@@ -157,11 +157,11 @@ export default function Navbar({
               </div>
             </a>
 
-            {/* Desktop Navigation Links (Responsive: core links on lg, all links on xl+) */}
-            <div className={`hidden lg:flex items-center gap-2 xl:gap-3 2xl:gap-4.5 text-xs xl:text-sm font-semibold transition-colors shrink min-w-0 ${
+            {/* Desktop Navigation Links (Responsive: core links on lg/xl, all links on 2xl+) */}
+            <div className={`hidden lg:flex items-center gap-1.5 xl:gap-2.5 2xl:gap-4 text-xs xl:text-sm font-semibold transition-colors shrink min-w-0 ${
               isLight ? 'text-slate-700' : 'text-slate-200'
             }`}>
-              <a href="#about" className={`hidden xl:inline-block transition-colors py-1 whitespace-nowrap ${isLight ? 'hover:text-teal-700' : 'hover:text-teal-400'}`}>About</a>
+              <a href="#about" className={`hidden 2xl:inline-block transition-colors py-1 whitespace-nowrap ${isLight ? 'hover:text-teal-700' : 'hover:text-teal-400'}`}>About</a>
 
               {/* Destinations Dropdown */}
               <div className="relative shrink-0" onMouseLeave={() => setDestDropdownOpen(false)}>
@@ -277,7 +277,7 @@ export default function Navbar({
               <a href="#chardham" className={`transition-colors py-1 font-bold whitespace-nowrap ${isLight ? 'text-amber-700 hover:text-amber-800' : 'text-amber-300 hover:text-amber-200'}`}>{lang === 'hi' ? 'चार धाम' : 'Char Dham'}</a>
               <a href="#cabs" className={`transition-colors py-1 whitespace-nowrap ${isLight ? 'hover:text-teal-700' : 'hover:text-teal-400'}`}>{lang === 'hi' ? 'कैब और किराया' : 'Cabs & Fares'}</a>
               <a href="#weather-alerts" className={`hidden 2xl:inline-block transition-colors py-1 whitespace-nowrap ${isLight ? 'hover:text-teal-700' : 'hover:text-teal-400'}`}>{lang === 'hi' ? 'सड़क स्थिति' : 'Road Status'}</a>
-              <a href="#custom-planner" className={`hidden xl:inline-block transition-colors py-1 whitespace-nowrap ${isLight ? 'hover:text-teal-700' : 'hover:text-teal-400'}`}>{lang === 'hi' ? 'अपनी यात्रा' : 'Custom Trip'}</a>
+              <a href="#custom-planner" className={`hidden 2xl:inline-block transition-colors py-1 whitespace-nowrap ${isLight ? 'hover:text-teal-700' : 'hover:text-teal-400'}`}>{lang === 'hi' ? 'अपनी यात्रा' : 'Custom Trip'}</a>
               <button
                 type="button"
                 onClick={() => onOpenCompare?.()}
@@ -285,7 +285,7 @@ export default function Navbar({
               >
                 {lang === 'hi' ? 'तुलना (3)' : 'Compare (3)'}
               </button>
-              <a href="#contact" className={`hidden xl:inline-block transition-colors py-1 whitespace-nowrap ${isLight ? 'hover:text-teal-700' : 'hover:text-teal-400'}`}>{lang === 'hi' ? 'संपर्क' : 'Contact'}</a>
+              <a href="#contact" className={`hidden 2xl:inline-block transition-colors py-1 whitespace-nowrap ${isLight ? 'hover:text-teal-700' : 'hover:text-teal-400'}`}>{lang === 'hi' ? 'संपर्क' : 'Contact'}</a>
             </div>
 
             {/* Right Action Buttons with tight, responsive spacing */}
@@ -323,11 +323,11 @@ export default function Navbar({
                 )}
               </button>
 
-              {/* Inquire Button (Shown on larger screens xl+) */}
+              {/* Inquire Button (Shown on larger screens 2xl+) */}
               <button
                 type="button"
                 onClick={() => onOpenInquire?.()}
-                className={`hidden xl:inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 xl:px-3.5 xl:py-2 rounded-full border transition-all duration-200 cursor-pointer shrink-0 ${
+                className={`hidden 2xl:inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 xl:px-3.5 xl:py-2 rounded-full border transition-all duration-200 cursor-pointer shrink-0 ${
                   isLight
                     ? 'border-teal-500/50 bg-teal-50 text-teal-800 hover:bg-teal-600 hover:text-white hover:border-teal-600 shadow-sm'
                     : 'border-teal-400/40 bg-teal-950/60 text-teal-300 hover:bg-teal-500 hover:text-slate-950 hover:border-teal-400 shadow-lg shadow-teal-500/10 hover:shadow-teal-400/25'

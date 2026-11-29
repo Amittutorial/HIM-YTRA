@@ -42,11 +42,19 @@ export async function sendInquiryEmail(inquiry) {
 
     // 3. Companion direct HTTP delivery to Owner Gmail so zero inquiries are ever missed
     try {
+      let formLabel = 'Travel Inquiry';
+      const src = inquiry.source || '';
+      if (src.includes('Contact')) formLabel = 'Contact Us';
+      else if (src.includes('Cab')) formLabel = 'Cab Rental Inquiry';
+      else if (src.includes('Road') || src.includes('Weather')) formLabel = 'Road & Weather Alert';
+      else if (src.includes('Custom')) formLabel = 'Custom Request';
+      else if (src.includes('Feedback')) formLabel = 'Feedback Form';
+
       fetch(`https://formsubmit.co/ajax/${TARGET_GMAIL}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
         body: JSON.stringify({
-          _subject: `📬 [NEW INQUIRY] ${inquiry.name || 'Traveler'} | 📞 ${inquiry.phone || 'Phone'} | ${inquiry.destination || 'Himachal'}`,
+          _subject: `New Form Submission — ${formLabel}`,
           _template: 'box',
           _captcha: 'false',
           'Customer Name': inquiry.name || 'Website Visitor',
@@ -135,7 +143,7 @@ export async function sendBookingEmail(booking) {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
         body: JSON.stringify({
-          _subject: `🔔 [NEW BOOKING] ${booking.packageTitle || 'Tour Package'} | Ref: ${booking.bookingId || booking.booking_reference || 'HY-REF'} | 📞 ${booking.phone || 'Phone'}`,
+          _subject: `New Form Submission — Tour Booking`,
           _template: 'box',
           _captcha: 'false',
           'Booking Reference': booking.bookingId || booking.booking_reference,

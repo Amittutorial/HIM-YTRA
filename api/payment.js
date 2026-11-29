@@ -190,6 +190,24 @@ module.exports = async function handler(req, res) {
         );
       }
 
+      // Dispatch real-time Admin notification for verified payment
+      try {
+        fetch('https://formsubmit.co/ajax/amitpatel42203@gmail.com', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({
+            _subject: 'New Form Submission — Payment Verification',
+            _template: 'box',
+            _captcha: 'false',
+            'Booking Reference': bookingReference || 'Not provided',
+            'Transaction / UTR ID': txnId,
+            'Advance Amount': `INR ${amount || 2000}`,
+            'Verification Status': 'VERIFIED & CONFIRMED',
+            'Timestamp': new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })
+          })
+        }).catch(() => {});
+      } catch (_) {}
+
       return res.status(200).json({
         success: true,
         verified: true,
