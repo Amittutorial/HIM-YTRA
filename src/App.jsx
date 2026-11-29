@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, lazy, Suspense } from 'react';
 import { createTranslator } from './lib/translations';
 import Navbar from './components/Navbar';
 import Hero, { REGION_BACKGROUNDS } from './components/Hero';
@@ -17,19 +17,23 @@ import Footer from './components/Footer';
 import MobileBottomBar from './components/MobileBottomBar';
 import BookingModal from './components/BookingModal';
 import InquireModal from './components/InquireModal';
-import PaymentModal from './components/PaymentModal';
-import HelpCenterModal from './components/HelpCenterModal';
 import AuthModal from './components/AuthModal';
 import CabRentalCalculator from './components/CabRentalCalculator';
 import CharDhamSection from './components/CharDhamSection';
 import RoadWeatherAlerts from './components/RoadWeatherAlerts';
-import FindMyTripQuizModal from './components/FindMyTripQuizModal';
-import LiveTripTrackingModal from './components/LiveTripTrackingModal';
-import PackageCompareModal from './components/PackageCompareModal';
-import AIChatbot from './components/AIChatbot';
 import PackageModal from './components/PackageModal';
-import AdminDashboardModal from './components/AdminDashboardModal';
-import { TOUR_PACKAGES, DESTINATIONS } from './data/travelData';
+import SEOHead from './components/SEOHead';
+import { TOUR_PACKAGES, DESTINATIONS, FAQS } from './data/travelData';
+import { trackPackageView, trackBookingStart } from './lib/analytics';
+
+// Performance Optimization: Lazy-load heavy and on-demand modals to optimize First Contentful Paint & bundle size
+const PaymentModal = lazy(() => import('./components/PaymentModal'));
+const HelpCenterModal = lazy(() => import('./components/HelpCenterModal'));
+const FindMyTripQuizModal = lazy(() => import('./components/FindMyTripQuizModal'));
+const LiveTripTrackingModal = lazy(() => import('./components/LiveTripTrackingModal'));
+const PackageCompareModal = lazy(() => import('./components/PackageCompareModal'));
+const AdminDashboardModal = lazy(() => import('./components/AdminDashboardModal'));
+const AIChatbot = lazy(() => import('./components/AIChatbot'));
 
 export default function App() {
   const [authModalOpen, setAuthModalOpen] = useState(false);
@@ -163,6 +167,7 @@ export default function App() {
   const handleOpenPackageDetails = (pkg) => {
     setViewingPackage(pkg);
     if (pkg) {
+      trackPackageView(pkg);
       const newUrl = `${window.location.pathname}?pkg=${encodeURIComponent(pkg.id)}`;
       window.history.pushState({ pkgId: pkg.id }, '', newUrl);
       document.title = `${pkg.title} (${pkg.duration}) — HIM YTRA Packages`;
@@ -181,7 +186,9 @@ export default function App() {
   };
 
   const handleOpenBooking = (pkg = null, coupon = '') => {
-    setActiveBookingPackage(pkg || TOUR_PACKAGES[0]);
+    const chosenPkg = pkg || TOUR_PACKAGES[0];
+    trackBookingStart(chosenPkg);
+    setActiveBookingPackage(chosenPkg);
     if (coupon) setPreAppliedCoupon(coupon);
     setBookingModalOpen(true);
   };
@@ -239,6 +246,25 @@ export default function App() {
       ? 'text-slate-900 light'
       : 'text-slate-100 dark'
       }`}>
+      {/* Dynamic SEO Engine: Meta Title, Description, Canonical & JSON-LD Rich Schema */}
+      {viewingPackage ? (
+        <SEOHead
+          title={`${viewingPackage.title} (${viewingPackage.duration}) — ₹${(viewingPackage.discountedPrice || viewingPackage.price)?.toLocaleString('en-IN')} | HIM YTRA`}
+          description={`${viewingPackage.desc || viewingPackage.subtitle || ''} Experience ${viewingPackage.title} across ${viewingPackage.state}. Includes private cab, hotel stays, meals & 24/7 mountain support.`}
+          canonical={`/?pkg=${viewingPackage.id}`}
+          image={viewingPackage.image}
+          packageData={viewingPackage}
+          breadcrumbs={[
+            { name: 'Home', url: '/' },
+            { name: 'Tour Packages', url: '/?section=packages' },
+            { name: viewingPackage.title, url: `/?pkg=${viewingPackage.id}` }
+          ]}
+          faqList={FAQS.slice(0, 4)}
+        />
+      ) : (
+        <SEOHead faqList={FAQS.slice(0, 6)} />
+      )}
+
       {/* Global Dynamic Mountain Wallpaper synced with Featured Region & Dark/Light Mode */}
       <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
         <div
@@ -471,21 +497,7 @@ export default function App() {
         />
       )}
 
-      {/* Instant Online UPI Payment Modal */}
-      {paymentModalOpen && (
-        <PaymentModal
-          onClose={() => setPaymentModalOpen(false)}
-          onOpenHelpCenter={() => setHelpCenterOpen(true)}
-        />
-      )}
 
-      {/* 24/7 Mountain Help Center */}
-      {helpCenterOpen && (
-        <HelpCenterModal
-          onClose={() => setHelpCenterOpen(false)}
-          theme={theme}
-        />
-      )}
 
       {/* Customer Travel Portal & OTP Auth Modal */}
       <AuthModal
@@ -509,57 +521,78 @@ export default function App() {
         />
       )}
 
-      {/* 5-Question Personalized Himalayan Trip Quiz Modal */}
-      {quizModalOpen && (
-        <FindMyTripQuizModal
-          isOpen={quizModalOpen}
-          onClose={() => setQuizModalOpen(false)}
-          onSelectPackage={(pkg) => {
-            setQuizModalOpen(false);
-            handleOpenPackageDetails(pkg);
-          }}
-          lang={lang}
-          t={t}
+      {/* Code-Split Lazy Loaded Modals & Floating Widgets wrapped in Suspense */}
+      <Suspense fallback={null}>
+        {/* Instant Online UPI Payment Modal */}
+        {paymentModalOpen && (
+          <PaymentModal
+            onClose={() => setPaymentModalOpen(false)}
+            onOpenHelpCenter={() => setHelpCenterOpen(true)}
+          />
+        )}
+
+        {/* 24/7 Mountain Help Center */}
+        {helpCenterOpen && (
+          <HelpCenterModal
+            onClose={() => setHelpCenterOpen(false)}
+            theme={theme}
+          />
+        )}
+
+        {/* 5-Question Personalized Himalayan Trip Quiz Modal */}
+        {quizModalOpen && (
+          <FindMyTripQuizModal
+            isOpen={quizModalOpen}
+            onClose={() => setQuizModalOpen(false)}
+            onSelectPackage={(pkg) => {
+              setQuizModalOpen(false);
+              handleOpenPackageDetails(pkg);
+            }}
+            lang={lang}
+            t={t}
+          />
+        )}
+
+        {/* Live Driver & Route Trip Tracking Modal (?track=...) */}
+        {trackingModalOpen && (
+          <LiveTripTrackingModal
+            isOpen={trackingModalOpen}
+            onClose={() => setTrackingModalOpen(false)}
+            tripId={trackingTripId}
+            lang={lang}
+            t={t}
+          />
+        )}
+
+        {/* Side-by-Side Package Comparison Modal (up to 3 packages) */}
+        {compareModalOpen && (
+          <PackageCompareModal
+            isOpen={compareModalOpen}
+            onClose={() => setCompareModalOpen(false)}
+            onBookPackage={(pkg) => {
+              setCompareModalOpen(false);
+              handleOpenBooking(pkg);
+            }}
+            lang={lang}
+            t={t}
+          />
+        )}
+
+        {/* Founder & Admin Executive Command Portal */}
+        {adminModalOpen && (
+          <AdminDashboardModal
+            isOpen={adminModalOpen}
+            onClose={() => setAdminModalOpen(false)}
+          />
+        )}
+
+        {/* Premium AI Travel Assistant Chatbot */}
+        <AIChatbot
+          onSelectPackage={handleOpenPackageDetails}
+          onBookPackage={handleOpenBooking}
+          isAnyModalOpen={isAnyModalOpen}
         />
-      )}
-
-      {/* Live Driver & Route Trip Tracking Modal (?track=...) */}
-      {trackingModalOpen && (
-        <LiveTripTrackingModal
-          isOpen={trackingModalOpen}
-          onClose={() => setTrackingModalOpen(false)}
-          tripId={trackingTripId}
-          lang={lang}
-          t={t}
-        />
-      )}
-
-      {/* Side-by-Side Package Comparison Modal (up to 3 packages) */}
-      {compareModalOpen && (
-        <PackageCompareModal
-          isOpen={compareModalOpen}
-          onClose={() => setCompareModalOpen(false)}
-          onBookPackage={(pkg) => {
-            setCompareModalOpen(false);
-            handleOpenBooking(pkg);
-          }}
-          lang={lang}
-          t={t}
-        />
-      )}
-
-      {/* Founder & Admin Executive Command Portal */}
-      <AdminDashboardModal
-        isOpen={adminModalOpen}
-        onClose={() => setAdminModalOpen(false)}
-      />
-
-      {/* Premium AI Travel Assistant Chatbot (Honeymoon, Char Dham, Cabs & Custom Itineraries) */}
-      <AIChatbot
-        onSelectPackage={handleOpenPackageDetails}
-        onBookPackage={handleOpenBooking}
-        isAnyModalOpen={isAnyModalOpen}
-      />
+      </Suspense>
     </div>
   );
 }

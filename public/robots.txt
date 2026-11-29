@@ -1,4 +1,25 @@
+# HIM YTRA Official robots.txt
+# Website: https://him-ytra.vercel.app/
+# Contact: Founder Amit Verma (+91 76199 17057)
+
 User-agent: *
 Allow: /
+Disallow: /api/
+Disallow: /admin
+Disallow: /admin/
+Disallow: /auth/
 
+# Allow search bots full access to rich media & prerendered pages
+User-agent: Googlebot
+Allow: /
+
+User-agent: Googlebot-Image
+Allow: /
+Allow: /packages/
+Allow: /destinations/
+
+User-agent: Bingbot
+Allow: /
+
+# XML Sitemap declaration
 Sitemap: https://him-ytra.vercel.app/sitemap.xml
