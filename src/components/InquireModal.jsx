@@ -44,7 +44,7 @@ export default function InquireModal({ onClose, onOpenHelpCenter }) {
     };
     saveInquiryToSupabase(inquiryPayload);
     // Send automated email directly to amitpatel42203@gmail.com
-    sendInquiryEmail(inquiryPayload);
+    sendInquiryEmail(inquiryPayload, { skipDbSave: true });
   };
 
   return (

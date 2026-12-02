@@ -389,7 +389,7 @@ Please confirm availability!`)}`}
                   source: 'Cab Rental Calculator'
                 };
                 saveInquiryToSupabase(cabInq);
-                sendInquiryEmail(cabInq);
+                sendInquiryEmail(cabInq, { skipDbSave: true });
               }}
               className="w-full py-3.5 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs sm:text-sm shadow-xl shadow-emerald-500/20 transition flex items-center justify-center gap-2 cursor-pointer"
             >

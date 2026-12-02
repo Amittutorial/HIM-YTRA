@@ -1,12 +1,30 @@
-import { defineConfig } from 'vite';
+import { defineConfig, loadEnv } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
+import { localApiMiddleware } from './scripts/local-api-middleware.js';
+
+function himYtraLocalApiPlugin(mode) {
+  return {
+    name: 'himytra-local-api-middleware',
+    configureServer(server) {
+      // Expose .env variables to Node process.env for /api/* serverless handlers during local dev
+      const env = loadEnv(mode, process.cwd(), '');
+      for (const [key, value] of Object.entries(env)) {
+        if (process.env[key] === undefined) {
+          process.env[key] = value;
+        }
+      }
+      server.middlewares.use(localApiMiddleware);
+    }
+  };
+}
 
 // https://vite.dev/config/
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
   plugins: [
     react(),
     tailwindcss(),
+    himYtraLocalApiPlugin(mode),
   ],
   build: {
     target: 'es2020',
@@ -36,4 +54,4 @@ export default defineConfig({
       }
     }
   }
-});
+}));

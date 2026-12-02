@@ -71,7 +71,7 @@ export default function RoadWeatherAlerts() {
     };
 
     saveInquiryToSupabase(alertInquiry);
-    sendInquiryEmail(alertInquiry);
+    sendInquiryEmail(alertInquiry, { skipDbSave: true });
   };
 
   return (

@@ -134,9 +134,9 @@ export default function BookingModal({ initialPackage, preAppliedCode, onClose, 
       specialRequests
     };
 
-    saveBookingToSupabase(bookingPayload);
-    // Send automated email to amitpatel42203@gmail.com
-    sendBookingEmail(bookingPayload);
+    await saveBookingToSupabase(bookingPayload);
+    // Send automated email to amitpatel42203@gmail.com (skip duplicate DB insert)
+    sendBookingEmail(bookingPayload, { skipDbSave: true });
 
     confetti({
       particleCount: 120,
@@ -145,7 +145,7 @@ export default function BookingModal({ initialPackage, preAppliedCode, onClose, 
     });
   };
 
-  const handleVerifyBookingPayment = (e) => {
+  const handleVerifyBookingPayment = async (e) => {
     e.preventDefault();
     if (!utrNumber || utrNumber.trim().length < 4) {
       setVerificationError('Please enter your 12-digit UTR / UPI reference number from your payment app.');
@@ -154,16 +154,28 @@ export default function BookingModal({ initialPackage, preAppliedCode, onClose, 
     setVerificationError('');
     setIsVerifying(true);
 
-    setTimeout(() => {
-      setIsVerifying(false);
+    try {
+      const cleanUtr = utrNumber.trim();
+      const res = await fetch('/api/payment?action=verify', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          utrReference: cleanUtr,
+          bookingReference: bookingId,
+          amount: advanceToken
+        })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.success) {
+        await updateBookingPaymentToSupabase(bookingId, cleanUtr);
+      }
+
       setIsVerified(true);
       confetti({
         particleCount: 150,
         spread: 90,
         origin: { y: 0.5 }
       });
-      // Update Supabase booking record with UTR
-      updateBookingPaymentToSupabase(bookingId, utrNumber.trim());
       // Send verified update email with ALL details
       sendBookingEmail({
         bookingId,
@@ -182,9 +194,13 @@ export default function BookingModal({ initialPackage, preAppliedCode, onClose, 
         finalTotal,
         couponCode,
         specialRequests,
-        utr: utrNumber.trim()
-      });
-    }, 1000);
+        utr: cleanUtr
+      }, { skipDbSave: true });
+    } catch (err) {
+      setVerificationError(err?.message || 'Could not verify payment. Please try again.');
+    } finally {
+      setIsVerifying(false);
+    }
   };
 
   return (

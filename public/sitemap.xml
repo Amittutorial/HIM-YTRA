@@ -4,7 +4,7 @@
   <!-- Core Website URLs -->
   <url>
     <loc>https://him-ytra.vercel.app/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
     <image:image>
@@ -14,61 +14,61 @@
   </url>
   <url>
     <loc>https://him-ytra.vercel.app/?section=packages</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.95</priority>
   </url>
   <url>
     <loc>https://him-ytra.vercel.app/?section=destinations</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://him-ytra.vercel.app/?section=chardham</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
   </url>
   <url>
     <loc>https://him-ytra.vercel.app/?section=cab-calculator</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://him-ytra.vercel.app/?section=weather-alerts</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://him-ytra.vercel.app/?section=fleet</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://him-ytra.vercel.app/?section=reviews</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://him-ytra.vercel.app/?section=faq</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://him-ytra.vercel.app/?section=contact</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://him-ytra.vercel.app/packages/pkg-kashmir-paradise</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -78,13 +78,13 @@
   </url>
   <url>
     <loc>https://him-ytra.vercel.app/?pkg=pkg-kashmir-paradise</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://him-ytra.vercel.app/packages/pkg-rajasthan-royalty</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -94,13 +94,13 @@
   </url>
   <url>
     <loc>https://him-ytra.vercel.app/?pkg=pkg-rajasthan-royalty</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://him-ytra.vercel.app/packages/pkg-kerala-backwaters</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -110,13 +110,13 @@
   </url>
   <url>
     <loc>https://him-ytra.vercel.app/?pkg=pkg-kerala-backwaters</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://him-ytra.vercel.app/packages/pkg-sikkim-himalaya</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -126,13 +126,13 @@
   </url>
   <url>
     <loc>https://him-ytra.vercel.app/?pkg=pkg-sikkim-himalaya</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://him-ytra.vercel.app/packages/pkg-goa-sunshine</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -142,13 +142,13 @@
   </url>
   <url>
     <loc>https://him-ytra.vercel.app/?pkg=pkg-goa-sunshine</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://him-ytra.vercel.app/packages/pkg-ayodhya-kashi</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -158,13 +158,13 @@
   </url>
   <url>
     <loc>https://him-ytra.vercel.app/?pkg=pkg-ayodhya-kashi</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://him-ytra.vercel.app/packages/pkg-himachal-magic</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -174,13 +174,13 @@
   </url>
   <url>
     <loc>https://him-ytra.vercel.app/?pkg=pkg-himachal-magic</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://him-ytra.vercel.app/packages/pkg-spiti-circuit</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -190,13 +190,13 @@
   </url>
   <url>
     <loc>https://him-ytra.vercel.app/?pkg=pkg-spiti-circuit</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://him-ytra.vercel.app/packages/pkg-kedarnath-badrinath</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -206,13 +206,13 @@
   </url>
   <url>
     <loc>https://him-ytra.vercel.app/?pkg=pkg-kedarnath-badrinath</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://him-ytra.vercel.app/packages/pkg-rishikesh-mussoorie</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -222,13 +222,13 @@
   </url>
   <url>
     <loc>https://him-ytra.vercel.app/?pkg=pkg-rishikesh-mussoorie</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://him-ytra.vercel.app/packages/pkg-auli-chopta-winter</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -238,13 +238,13 @@
   </url>
   <url>
     <loc>https://him-ytra.vercel.app/?pkg=pkg-auli-chopta-winter</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://him-ytra.vercel.app/packages/pkg-nainital-corbett</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -254,13 +254,13 @@
   </url>
   <url>
     <loc>https://him-ytra.vercel.app/?pkg=pkg-nainital-corbett</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://him-ytra.vercel.app/packages/pkg-jibhi-tirthan-offbeat</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -270,13 +270,13 @@
   </url>
   <url>
     <loc>https://him-ytra.vercel.app/?pkg=pkg-jibhi-tirthan-offbeat</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://him-ytra.vercel.app/packages/pkg-dharamshala-dalhousie</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -286,13 +286,13 @@
   </url>
   <url>
     <loc>https://him-ytra.vercel.app/?pkg=pkg-dharamshala-dalhousie</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://him-ytra.vercel.app/packages/pkg-ladakh-pangong</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -302,13 +302,13 @@
   </url>
   <url>
     <loc>https://him-ytra.vercel.app/?pkg=pkg-ladakh-pangong</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://him-ytra.vercel.app/packages/pkg-meghalaya-dawki</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -318,13 +318,13 @@
   </url>
   <url>
     <loc>https://him-ytra.vercel.app/?pkg=pkg-meghalaya-dawki</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://him-ytra.vercel.app/packages/pkg-amritsar-golden-heritage</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -334,13 +334,13 @@
   </url>
   <url>
     <loc>https://him-ytra.vercel.app/?pkg=pkg-amritsar-golden-heritage</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://him-ytra.vercel.app/packages/pkg-uttarakhand-offbeat</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -350,13 +350,13 @@
   </url>
   <url>
     <loc>https://him-ytra.vercel.app/?pkg=pkg-uttarakhand-offbeat</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://him-ytra.vercel.app/packages/pkg-rishikesh-adventure</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -366,13 +366,13 @@
   </url>
   <url>
     <loc>https://him-ytra.vercel.app/?pkg=pkg-rishikesh-adventure</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://him-ytra.vercel.app/packages/pkg-varanasi-prayagraj</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -382,13 +382,13 @@
   </url>
   <url>
     <loc>https://him-ytra.vercel.app/?pkg=pkg-varanasi-prayagraj</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://him-ytra.vercel.app/destinations/hp-manali</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <image:image>
@@ -398,13 +398,13 @@
   </url>
   <url>
     <loc>https://him-ytra.vercel.app/?dest=hp-manali</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://him-ytra.vercel.app/destinations/hp-shimla</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <image:image>
@@ -414,13 +414,13 @@
   </url>
   <url>
     <loc>https://him-ytra.vercel.app/?dest=hp-shimla</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://him-ytra.vercel.app/destinations/hp-spiti</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <image:image>
@@ -430,13 +430,13 @@
   </url>
   <url>
     <loc>https://him-ytra.vercel.app/?dest=hp-spiti</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://him-ytra.vercel.app/destinations/hp-dharamshala</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <image:image>
@@ -446,13 +446,13 @@
   </url>
   <url>
     <loc>https://him-ytra.vercel.app/?dest=hp-dharamshala</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://him-ytra.vercel.app/destinations/hp-kasol</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <image:image>
@@ -462,13 +462,13 @@
   </url>
   <url>
     <loc>https://him-ytra.vercel.app/?dest=hp-kasol</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://him-ytra.vercel.app/destinations/hp-jibhi</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <image:image>
@@ -478,13 +478,13 @@
   </url>
   <url>
     <loc>https://him-ytra.vercel.app/?dest=hp-jibhi</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://him-ytra.vercel.app/destinations/hp-dalhousie</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <image:image>
@@ -494,13 +494,13 @@
   </url>
   <url>
     <loc>https://him-ytra.vercel.app/?dest=hp-dalhousie</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://him-ytra.vercel.app/destinations/hp-kinnaur</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <image:image>
@@ -510,13 +510,13 @@
   </url>
   <url>
     <loc>https://him-ytra.vercel.app/?dest=hp-kinnaur</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://him-ytra.vercel.app/destinations/uk-rishikesh</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <image:image>
@@ -526,13 +526,13 @@
   </url>
   <url>
     <loc>https://him-ytra.vercel.app/?dest=uk-rishikesh</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://him-ytra.vercel.app/destinations/uk-nainital</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <image:image>
@@ -542,13 +542,13 @@
   </url>
   <url>
     <loc>https://him-ytra.vercel.app/?dest=uk-nainital</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://him-ytra.vercel.app/destinations/uk-mussoorie</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <image:image>
@@ -558,13 +558,13 @@
   </url>
   <url>
     <loc>https://him-ytra.vercel.app/?dest=uk-mussoorie</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://him-ytra.vercel.app/destinations/uk-auli</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <image:image>
@@ -574,13 +574,13 @@
   </url>
   <url>
     <loc>https://him-ytra.vercel.app/?dest=uk-auli</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://him-ytra.vercel.app/destinations/uk-chopta</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <image:image>
@@ -590,13 +590,13 @@
   </url>
   <url>
     <loc>https://him-ytra.vercel.app/?dest=uk-chopta</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://him-ytra.vercel.app/destinations/uk-chardham</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <image:image>
@@ -606,13 +606,13 @@
   </url>
   <url>
     <loc>https://him-ytra.vercel.app/?dest=uk-chardham</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://him-ytra.vercel.app/destinations/uk-valley-of-flowers</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <image:image>
@@ -622,13 +622,13 @@
   </url>
   <url>
     <loc>https://him-ytra.vercel.app/?dest=uk-valley-of-flowers</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://him-ytra.vercel.app/destinations/up-ayodhya</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <image:image>
@@ -638,13 +638,13 @@
   </url>
   <url>
     <loc>https://him-ytra.vercel.app/?dest=up-ayodhya</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://him-ytra.vercel.app/destinations/up-varanasi</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <image:image>
@@ -654,13 +654,13 @@
   </url>
   <url>
     <loc>https://him-ytra.vercel.app/?dest=up-varanasi</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://him-ytra.vercel.app/destinations/ladakh-leh</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <image:image>
@@ -670,13 +670,13 @@
   </url>
   <url>
     <loc>https://him-ytra.vercel.app/?dest=ladakh-leh</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://him-ytra.vercel.app/destinations/punjab-amritsar</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <image:image>
@@ -686,13 +686,13 @@
   </url>
   <url>
     <loc>https://him-ytra.vercel.app/?dest=punjab-amritsar</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://him-ytra.vercel.app/destinations/jk-srinagar-gulmarg</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <image:image>
@@ -702,13 +702,13 @@
   </url>
   <url>
     <loc>https://him-ytra.vercel.app/?dest=jk-srinagar-gulmarg</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://him-ytra.vercel.app/destinations/rj-jaipur-amber</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <image:image>
@@ -718,13 +718,13 @@
   </url>
   <url>
     <loc>https://him-ytra.vercel.app/?dest=rj-jaipur-amber</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://him-ytra.vercel.app/destinations/rj-udaipur-lakes</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <image:image>
@@ -734,13 +734,13 @@
   </url>
   <url>
     <loc>https://him-ytra.vercel.app/?dest=rj-udaipur-lakes</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://him-ytra.vercel.app/destinations/goa-coastal</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <image:image>
@@ -750,13 +750,13 @@
   </url>
   <url>
     <loc>https://him-ytra.vercel.app/?dest=goa-coastal</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://him-ytra.vercel.app/destinations/kl-munnar-alleppey</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <image:image>
@@ -766,13 +766,13 @@
   </url>
   <url>
     <loc>https://him-ytra.vercel.app/?dest=kl-munnar-alleppey</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://him-ytra.vercel.app/destinations/sk-gangtok-tsomgo</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <image:image>
@@ -782,13 +782,13 @@
   </url>
   <url>
     <loc>https://him-ytra.vercel.app/?dest=sk-gangtok-tsomgo</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://him-ytra.vercel.app/destinations/mg-shillong-cherrapunji</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <image:image>
@@ -798,13 +798,13 @@
   </url>
   <url>
     <loc>https://him-ytra.vercel.app/?dest=mg-shillong-cherrapunji</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://him-ytra.vercel.app/destinations/up-prayagraj-sangam</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <image:image>
@@ -814,7 +814,7 @@
   </url>
   <url>
     <loc>https://him-ytra.vercel.app/?dest=up-prayagraj-sangam</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>

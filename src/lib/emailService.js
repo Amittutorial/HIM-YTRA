@@ -15,13 +15,15 @@ const API_EMAIL_ENDPOINT = '/api/send-email';
 /**
  * Send automated email alert for a Customer Inquiry / Callback Request
  */
-export async function sendInquiryEmail(inquiry) {
+export async function sendInquiryEmail(inquiry, options = {}) {
   try {
-    // 1. Always persist to Supabase database first so zero inquiries are ever lost
-    try {
-      await saveInquiryToSupabase(inquiry);
-    } catch (dbErr) {
-      console.warn('Database inquiry backup notice:', dbErr?.message);
+    // 1. Persist to Supabase database unless caller already persisted it
+    if (!options?.skipDbSave) {
+      try {
+        await saveInquiryToSupabase(inquiry);
+      } catch (dbErr) {
+        console.warn('Database inquiry backup notice:', dbErr?.message);
+      }
     }
 
     // 2. Dispatch via serverless API route
@@ -105,13 +107,15 @@ export async function sendInquiryEmail(inquiry) {
  * 1. Full booking details to Owner (amitpatel42203@gmail.com)
  * 2. Official Vacation Confirmation & Voucher to Customer Email
  */
-export async function sendBookingEmail(booking) {
+export async function sendBookingEmail(booking, options = {}) {
   try {
-    // 1. Always persist to Supabase database first
-    try {
-      await saveBookingToSupabase(booking);
-    } catch (dbErr) {
-      console.warn('Database booking backup notice:', dbErr?.message);
+    // 1. Persist to Supabase database unless caller already persisted or is only updating UTR
+    if (!options?.skipDbSave && !booking?.utr) {
+      try {
+        await saveBookingToSupabase(booking);
+      } catch (dbErr) {
+        console.warn('Database booking backup notice:', dbErr?.message);
+      }
     }
 
     const payload = {

@@ -1,194 +1,104 @@
+import fs from 'node:fs';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import express from 'express';
 import cors from 'cors';
-import Database from 'better-sqlite3';
-import { fileURLToPath } from 'node:url';
-import { dirname, resolve } from 'node:path';
-import { v4 as uuidv4 } from 'uuid';
+import { createClient } from '@supabase/supabase-js';
+import { localApiMiddleware } from './scripts/local-api-middleware.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 
+// Load local .env variables into process.env if present
+const envPath = resolve(__dirname, '.env');
+if (fs.existsSync(envPath)) {
+  const lines = fs.readFileSync(envPath, 'utf8').split(/\r?\n/);
+  for (const line of lines) {
+    const trimmed = line.trim();
+    if (!trimmed || trimmed.startsWith('#')) continue;
+    const eqIdx = trimmed.indexOf('=');
+    if (eqIdx > 0) {
+      const key = trimmed.slice(0, eqIdx).trim();
+      const val = trimmed.slice(eqIdx + 1).trim();
+      if (process.env[key] === undefined) {
+        process.env[key] = val;
+      }
+    }
+  }
+}
+
+const SUPABASE_URL = process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL || 'https://mpayvadcboknyznedmze.supabase.co';
+const SUPABASE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.VITE_SUPABASE_ANON_KEY || 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1wYXl2YWRjYm9rbnl6bmVkbXplIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTE4OTUxODQsImV4cCI6MjEwNzQ3MTE4NH0.u-Y7vUFPGjX1sQhowHabq83dQCt8kYECAEDP0LT2HrE';
+const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+
 const app = express();
-const PORT = 3001;
+const PORT = process.env.PORT || 3001;
 
 app.use(cors());
 app.use(express.json());
 
-const dbPath = resolve(__dirname, 'database.sqlite');
-const db = new Database(dbPath);
+// Route all production /api/* endpoints to the serverless handlers backed by Supabase
+app.use(localApiMiddleware);
 
-// Save Booking
-app.post('/api/bookings', (req, res) => {
+// Save Custom Trip into Supabase custom_trips table
+app.post('/api/custom-trips', async (req, res) => {
   try {
-    const booking = req.body;
-    const stmt = db.prepare(`
-      INSERT INTO bookings (
-        id, booking_reference, package_id, package_title, state,
-        customer_name, customer_phone, customer_email, travel_date,
-        adults_count, children_count, pickup_city, vehicle_tier,
-        hotel_tier, total_price, advance_token, coupon_applied,
-        special_requests, status, created_at
-      ) VALUES (
-        @id, @booking_reference, @package_id, @package_title, @state,
-        @customer_name, @customer_phone, @customer_email, @travel_date,
-        @adults_count, @children_count, @pickup_city, @vehicle_tier,
-        @hotel_tier, @total_price, @advance_token, @coupon_applied,
-        @special_requests, @status, datetime('now')
-      )
-    `);
+    const trip = req.body || {};
+    const spots = Array.isArray(trip.selectedSpots)
+      ? trip.selectedSpots
+      : Array.isArray(trip.destinations)
+        ? trip.destinations
+        : [];
 
-    const id = uuidv4();
-    stmt.run({
-      id,
-      booking_reference: booking.bookingId || `HY-${Date.now()}`,
-      package_id: booking.packageId,
-      package_title: booking.packageTitle,
-      state: booking.state,
-      customer_name: booking.name,
-      customer_phone: booking.phone,
-      customer_email: booking.email || null,
-      travel_date: booking.travelDate,
-      adults_count: booking.adults || 1,
-      children_count: booking.children || 0,
-      pickup_city: booking.pickupCity,
-      vehicle_tier: booking.vehicleTier || null,
-      hotel_tier: booking.hotelTier || null,
-      total_price: booking.finalTotal,
-      advance_token: booking.advanceToken,
-      coupon_applied: booking.couponCode || null,
-      special_requests: booking.specialRequests || null,
-      status: 'pending_payment'
-    });
+    const payload = {
+      region: trip.selectedRegion || trip.region || 'Himachal Pradesh',
+      destinations: spots,
+      travel_style: trip.travelStyle || trip.travel_style || 'Leisure & Scenic',
+      duration_days: parseInt(trip.durationDays || trip.duration_days, 10) || 5,
+      travelers_count: parseInt(trip.travelersCount || trip.travelers_count, 10) || 2,
+      vehicle: trip.vehicle || 'Innova Crysta',
+      pickup_city: trip.pickupCity || trip.pickup_city || 'Delhi',
+      hotel_type: trip.hotelType || trip.hotel_type || 'Deluxe 3-Star',
+      estimated_budget: parseFloat(trip.estimatedPrice || trip.estimated_budget) || 0,
+      customer_name: trip.contactName || trip.customer_name || 'Traveler',
+      customer_phone: trip.contactPhone || trip.customer_phone || '',
+      customer_username: trip.customer_username || null
+    };
 
-    res.json({ success: true, id });
-  } catch (err) {
-    console.error('Database booking error:', err);
-    res.status(500).json({ success: false, error: err.message });
-  }
-});
-
-// Save Inquiry
-app.post('/api/inquiries', (req, res) => {
-  try {
-    const inquiry = req.body;
-    const stmt = db.prepare(`
-      INSERT INTO inquiries (id, name, phone, message, source, created_at)
-      VALUES (@id, @name, @phone, @message, @source, datetime('now'))
-    `);
-
-    const id = uuidv4();
-    stmt.run({
-      id,
-      name: inquiry.name,
-      phone: inquiry.phone,
-      message: inquiry.message || null,
-      source: inquiry.source || 'website'
-    });
-
-    res.json({ success: true, id });
-  } catch (err) {
-    console.error('Database inquiry error:', err);
-    res.status(500).json({ success: false, error: err.message });
-  }
-});
-
-// Save Custom Trip
-app.post('/api/custom-trips', (req, res) => {
-  try {
-    const trip = req.body;
-    const stmt = db.prepare(`
-      INSERT INTO custom_trips (
-        id, region, destinations, travel_style, duration_days,
-        travelers_count, vehicle, pickup_city, hotel_type,
-        estimated_budget, customer_name, customer_phone, created_at
-      ) VALUES (
-        @id, @region, @destinations, @travel_style, @duration_days,
-        @travelers_count, @vehicle, @pickup_city, @hotel_type,
-        @estimated_budget, @customer_name, @customer_phone, datetime('now')
-      )
-    `);
-
-    const id = uuidv4();
-    stmt.run({
-      id,
-      region: trip.selectedRegion,
-      destinations: JSON.stringify(trip.selectedSpots || []),
-      travel_style: trip.travelStyle,
-      duration_days: trip.durationDays,
-      travelers_count: trip.travelersCount,
-      vehicle: trip.vehicle,
-      pickup_city: trip.pickupCity,
-      hotel_type: trip.hotelType,
-      estimated_budget: trip.estimatedPrice,
-      customer_name: trip.contactName,
-      customer_phone: trip.contactPhone
-    });
-
-    res.json({ success: true, id });
+    const { data, error } = await supabase.from('custom_trips').insert([payload]).select();
+    if (error) {
+      return res.status(500).json({ success: false, error: error.message });
+    }
+    res.json({ success: true, id: data?.[0]?.id, data });
   } catch (err) {
     console.error('Database custom trip error:', err);
     res.status(500).json({ success: false, error: err.message });
   }
 });
 
-// Save Road Weather Alert Subscription
-app.post('/api/road-alerts', (req, res) => {
+// Save Road Weather Alert Subscription into Supabase inquiries table
+app.post('/api/road-alerts', async (req, res) => {
   try {
-    const { phone, routeInterest } = req.body;
-    db.exec(`
-      CREATE TABLE IF NOT EXISTS road_weather_subscribers (
-        id TEXT PRIMARY KEY,
-        phone TEXT NOT NULL,
-        route_interest TEXT NOT NULL,
-        created_at TEXT DEFAULT (datetime('now'))
-      );
-    `);
-    const stmt = db.prepare(`
-      INSERT INTO road_weather_subscribers (id, phone, route_interest, created_at)
-      VALUES (@id, @phone, @route_interest, datetime('now'))
-    `);
+    const { phone, routeInterest } = req.body || {};
+    const payload = {
+      name: 'WhatsApp Road/Weather Alert Subscriber',
+      phone: phone || '',
+      destination: routeInterest || 'All Routes',
+      message: `Subscribed for live mountain road & weather alerts: ${routeInterest || 'All Routes'}`,
+      source: 'Road & Weather Alert Section'
+    };
 
-    const id = uuidv4();
-    stmt.run({
-      id,
-      phone,
-      route_interest: routeInterest || 'All Routes'
-    });
-
-    res.json({ success: true, id });
+    const { data, error } = await supabase.from('inquiries').insert([payload]).select();
+    if (error) {
+      return res.status(500).json({ success: false, error: error.message });
+    }
+    res.json({ success: true, id: data?.[0]?.id, data });
   } catch (err) {
     console.error('Database alert subscriber error:', err);
     res.status(500).json({ success: false, error: err.message });
   }
 });
 
-// Send Email API (Local fallback route)
-app.post('/api/send-email', (req, res) => {
-  try {
-    const { type, booking, inquiry } = req.body || {};
-    console.log(`📬 [LOCAL SERVER] /api/send-email received ${type} notification`);
-    res.json({
-      success: true,
-      delivered: true,
-      ownerSent: true,
-      customerSent: true,
-      message: 'Local server simulated email dispatch'
-    });
-  } catch (err) {
-    res.status(500).json({ success: false, error: err.message });
-  }
-});
-
-// Get recent bookings (helper to verify)
-app.get('/api/bookings', (req, res) => {
-  try {
-    const rows = db.prepare('SELECT * FROM bookings ORDER BY created_at DESC LIMIT 10').all();
-    res.json(rows);
-  } catch (err) {
-    res.status(500).json({ error: err.message });
-  }
-});
-
 app.listen(PORT, () => {
-  console.log(`🚀 File-based DB server running at http://localhost:${PORT}`);
+  console.log(`🚀 HIM YTRA Backend API Server running at http://localhost:${PORT} (Connected to Supabase)`);
 });

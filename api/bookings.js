@@ -145,20 +145,25 @@ export default async function handler(req, res) {
 
       // 4. Update user profile total_bookings count if customer is logged in
       if (customerEmail || b.customerUsername) {
-        supabase
-          .from('user_profiles')
-          .select('id, total_bookings')
-          .or(`email.eq.${customerEmail},username.eq.${b.customerUsername}`)
-          .limit(1)
-          .then(({ data: profs }) => {
+        try {
+          const filters = [];
+          if (customerEmail) filters.push(`email.eq.${customerEmail}`);
+          if (b.customerUsername) filters.push(`username.eq.${b.customerUsername}`);
+          if (filters.length > 0) {
+            const { data: profs } = await supabase
+              .from('user_profiles')
+              .select('id, total_bookings')
+              .or(filters.join(','))
+              .limit(1);
+
             if (profs && profs[0]) {
-              supabase
+              await supabase
                 .from('user_profiles')
                 .update({ total_bookings: (profs[0].total_bookings || 0) + 1 })
-                .eq('id', profs[0].id)
-                .catch(() => {});
+                .eq('id', profs[0].id);
             }
-          });
+          }
+        } catch (_) {}
       }
 
       // 5. Trigger Dual Email Dispatch (Owner Alert + Customer Confirmation)
@@ -191,7 +196,9 @@ export default async function handler(req, res) {
         `
       );
 
-      sendEmail({ to: ownerEmail, subject: ownerSubject, html: ownerHtml, fromName: 'HIM YTRA Bookings' }).catch(() => {});
+      const emailJobs = [
+        sendEmail({ to: ownerEmail, subject: ownerSubject, html: ownerHtml, fromName: 'HIM YTRA Bookings' }).catch(() => {})
+      ];
 
       if (customerEmail) {
         const custSubject = `🏔️ Booking Confirmed: Ref ${bookingRef} — ${packageTitle} | HIM YTRA`;
@@ -210,7 +217,7 @@ export default async function handler(req, res) {
           <table width="100%" cellpadding="6" cellspacing="0" style="font-size: 13px;">
             <tr><td width="40%" style="color: #64748b;">Travel Date:</td><td style="font-weight: 600;">${travelDate}</td></tr>
             <tr><td style="color: #64748b;">Total Tour Cost:</td><td style="font-weight: 800;">₹${rawPrice.toLocaleString('en-IN')}</td></tr>
-            <tr><td style="color: #64748b;">Advance Paid:</td><td style="font-weight: 800; color: #047857;">₹${advancePaid.toLocaleString('en-IN')}</td></tr>
+            <tr><td style="color: #64748b;">Advance Paid:</td><td style="font-weight: 800; color: #047857;">₹${advanceToken.toLocaleString('en-IN')}</td></tr>
             <tr><td style="color: #64748b;">Balance Due on Arrival:</td><td style="font-weight: 800; color: #b45309;">₹${remainingBalance.toLocaleString('en-IN')}</td></tr>
           </table>
           <p style="text-align: center; margin-top: 24px;">
@@ -220,8 +227,12 @@ export default async function handler(req, res) {
           </p>
           `
         );
-        sendEmail({ to: customerEmail, subject: custSubject, html: custHtml, fromName: 'HIM YTRA Travel Desk' }).catch(() => {});
+        emailJobs.push(
+          sendEmail({ to: customerEmail, subject: custSubject, html: custHtml, fromName: 'HIM YTRA Travel Desk' }).catch(() => {})
+        );
       }
+
+      await Promise.allSettled(emailJobs);
 
       return res.status(201).json({
         success: true,

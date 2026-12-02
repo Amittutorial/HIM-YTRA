@@ -59,35 +59,43 @@ export default function PaymentModal({ initialAmount, bookingRef, packageName, o
     setIsVerifying(true);
 
     try {
+      const cleanUtr = utrNumber.trim();
+      const targetBookingRef = bookingRef || `HY-${Date.now().toString().slice(-6)}`;
       // Call backend payment verification route
-      await fetch('/api/payment?action=verify', {
+      const res = await fetch('/api/payment?action=verify', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          utrReference: utrNumber.trim(),
-          bookingReference: bookingRef || `HY-${Date.now().toString().slice(-6)}`,
+          utrReference: cleanUtr,
+          bookingReference: targetBookingRef,
           amount
         })
       });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.success) {
+        setVerificationError(data.error || 'Payment verification failed on server. Please double check your UTR.');
+        return;
+      }
+
+      setIsVerified(true);
+
+      // Send automated notification to Amit's Gmail
+      sendBookingEmail({
+        bookingId: targetBookingRef,
+        packageTitle: packageName || 'HIM YTRA Tour Token Advance',
+        state: 'Himachal & Uttarakhand',
+        name: 'UPI Customer',
+        phone: '+91 76199 17057',
+        email: 'amitpatel42203@gmail.com',
+        advanceToken: amount,
+        finalTotal: amount * 5,
+        utr: cleanUtr
+      }, { skipDbSave: true });
     } catch (err) {
-      console.warn('Backend payment notice:', err);
+      setVerificationError(err?.message || 'Unable to verify payment right now. Please try again.');
     } finally {
       setIsVerifying(false);
-      setIsVerified(true);
     }
-
-    // Send automated notification to Amit's Gmail
-    sendBookingEmail({
-      bookingId: bookingRef || `HY-${Date.now().toString().slice(-6)}`,
-      packageTitle: packageName || 'HIM YTRA Tour Token Advance',
-      state: 'Himachal & Uttarakhand',
-      name: 'UPI Customer',
-      phone: '+91 76199 17057',
-      email: 'amitpatel42203@gmail.com',
-      advanceToken: amount,
-      finalTotal: amount * 5,
-      utr: utrNumber.trim()
-    });
   };
 
   const upiDeepLink = `upi://pay?pa=${upiId}&pn=${encodeURIComponent(payeeName)}&am=${amount}&cu=INR&tn=${encodeURIComponent(bookingRef ? `Booking ${bookingRef}` : 'HIM YTRA Tour Advance')}`;
