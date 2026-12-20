@@ -52,7 +52,7 @@ export default function HelpCenterModal({ onClose, onOpenPayment, onOpenBooking 
 
   return (
     <div className="fixed inset-0 z-50 overflow-y-auto bg-slate-950/85 backdrop-blur-xl flex items-center justify-center p-3 sm:p-6 animate-in fade-in duration-200">
-      <div className="relative w-full max-w-3xl bg-slate-900 border border-teal-500/30 rounded-3xl overflow-hidden shadow-2xl shadow-black/95 my-6 flex flex-col max-h-[90vh]">
+      <div id="help-center-modal" className="relative w-full max-w-3xl bg-slate-900 border border-teal-500/30 rounded-3xl overflow-hidden shadow-2xl shadow-black/95 my-6 flex flex-col max-h-[90vh]">
 
         {/* Close Button */}
         <button
@@ -152,11 +152,11 @@ export default function HelpCenterModal({ onClose, onOpenPayment, onOpenBooking 
                 >
                   <button
                     onClick={() => setActiveFaq(activeFaq === idx ? -1 : idx)}
-                    className="w-full p-4 text-left flex items-center justify-between gap-3 text-xs sm:text-sm font-bold text-white hover:text-emerald-300 transition cursor-pointer"
+                    className="faq-question-btn w-full p-4 text-left flex items-center justify-between gap-3 text-xs sm:text-sm font-bold text-white hover:text-emerald-300 transition cursor-pointer"
                   >
                     <div className="flex items-center gap-2.5">
                       {topic.icon}
-                      <span>{topic.title}</span>
+                      <span className="faq-question-text">{topic.title}</span>
                     </div>
                     <ChevronDown
                       className={`w-4 h-4 text-slate-400 transition-transform duration-200 shrink-0 ${activeFaq === idx ? 'rotate-180 text-emerald-400' : ''
